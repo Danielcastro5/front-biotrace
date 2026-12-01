@@ -28,7 +28,7 @@ El mapa de módulos describe el comportamiento ESPERADO, no confirmado.
 - Si existen rutas con parámetros (por ejemplo, edición con `:id`), repórtalas y propón qué tour les corresponde.
 ## Qué cubre cada tipo de vista
 - **`registros`:** buscar, filtrar, leer columnas y estados, y acciones disponibles por fila o página.
-- **`formato`:** diligenciar campos, ver cálculos y valores automáticos, validar y guardar.
+- **`formato`:** diligenciar campos, ver cálculos y valores automáticos, validar, cancelar (cuando exista el botón en plantilla) y guardar.
 - **Vistas únicas** (inventario, trazabilidad 360°): consultar, filtrar e interpretar resultados.
 ## Mapa de Módulos (comportamiento esperado)
 ### 1. Módulo Comercial
@@ -73,6 +73,7 @@ El mapa de módulos describe el comportamiento ESPERADO, no confirmado.
 - Usa selectores estables. Si hace falta, agrega atributos `data-tour="..."` en las plantillas `.html`; es el único cambio permitido en ellas.
 - Usa `element: () => document.querySelector(...)` y, al iniciar el tour, filtra los pasos cuyo elemento no exista.
 - En tablas, resalta encabezados y filtros.
+- En todas las vistas `formato`, incluye el paso del botón **Cancelar** (junto al de **Guardar**, respetando su orden visual y sin hacer clic en él) cuando exista en la plantilla, explicando con veracidad lo que hace el código (si descarta lo escrito, si pide confirmación y a dónde redirige).
 - Redacta las descripciones en lenguaje directo y natural para el usuario.
 ### DON'T
 - No uses la etiqueta literal `"Automatización de BioTrace:"` ni tecnicismos como `"in-situ"`.

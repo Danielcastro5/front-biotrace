@@ -273,7 +273,7 @@ import { TraceabilityDataService, ProductoRecord, FormulaItem } from '../../../.
 
         <!-- ACCIONES FINALES -->
         <div class="form-action-bar">
-          <a routerLink="/trazabilidad/comercial/productos/registros" class="btn btn-secondary">Cancelar</a>
+          <a routerLink="/trazabilidad/comercial/productos/registros" class="btn btn-secondary" data-tour="producto-btn-cancelar">Cancelar</a>
           <button type="submit" class="btn btn-primary" [disabled]="isSaving() || formula.length === 0" data-tour="producto-btn-guardar">
             <svg *ngIf="!isSaving()" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>

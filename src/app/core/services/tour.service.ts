@@ -302,6 +302,13 @@ export class TourService {
         }
       },
       {
+        element: () => document.querySelector('[data-tour="cliente-btn-cancelar"]') as Element,
+        popover: {
+          title: 'Cancelar Registro',
+          description: 'Si no quieres continuar o no te corresponde hacer este registro, haz clic en Cancelar. Descarta lo escrito sin pedir confirmación y te devuelve al directorio de clientes.'
+        }
+      },
+      {
         element: () => document.querySelector('[data-tour="cliente-btn-guardar"]') as Element,
         popover: {
           title: 'Guardar Cliente',
@@ -433,6 +440,13 @@ export class TourService {
           side: 'left',
           align: 'start',
           popoverClass: 'tour-popover-productos'
+        }
+      },
+      {
+        element: () => document.querySelector('[data-tour="producto-btn-cancelar"]') as Element,
+        popover: {
+          title: 'Cancelar Registro',
+          description: 'Si no quieres continuar o no te corresponde hacer este registro, haz clic en Cancelar. Descarta lo escrito sin pedir confirmación y te devuelve al catálogo de productos.'
         }
       },
       {
