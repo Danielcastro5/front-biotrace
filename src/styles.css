@@ -251,3 +251,28 @@ a {
     gap: 1rem;
   }
 }
+
+/* ==========================================================================
+   Guía Interactiva (driver.js) - Ajuste contextual para formularios
+   ========================================================================== */
+.driver-popover.tour-popover-form-datos,
+.driver-popover.tour-popover-productos {
+  max-width: 280px;
+}
+
+@media (max-width: 768px) {
+  .driver-popover.tour-popover-form-datos,
+  .driver-popover.tour-popover-productos {
+    max-width: 90vw;
+  }
+}
+
+.driver-popover.tour-popover-pedidos {
+  max-width: 280px;
+}
+
+@media (max-width: 768px) {
+  .driver-popover.tour-popover-pedidos {
+    max-width: 90vw;
+  }
+}

@@ -10,7 +10,7 @@ import { TraceabilityDataService, ClienteRecord } from '../../../../../core/serv
   imports: [CommonModule, FormsModule, RouterLink],
   template: `
     <div class="page-container">
-      <header class="station-header">
+      <header class="station-header" data-tour="clientes-formato-header">
         <div class="station-header-main">
           <div class="station-badge-icon">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -32,7 +32,7 @@ import { TraceabilityDataService, ClienteRecord } from '../../../../../core/serv
         </div>
 
         <div class="station-header-actions">
-          <a routerLink="/trazabilidad/comercial/clientes/registros" class="btn btn-secondary">
+          <a routerLink="/trazabilidad/comercial/clientes/registros" class="btn btn-secondary" data-tour="clientes-btn-ver-registros">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <circle cx="12" cy="12" r="10"></circle>
               <polyline points="12 6 12 12 16 14"></polyline>
@@ -53,7 +53,7 @@ import { TraceabilityDataService, ClienteRecord } from '../../../../../core/serv
       </div>
 
       <form (ngSubmit)="guardarCliente()" class="form-flow">
-        <div class="form-card-box">
+        <div class="form-card-box" data-tour="clientes-form-datos">
           <div class="form-card-box__header">
             <div class="form-card-box__num">1</div>
             <div>
@@ -72,6 +72,7 @@ import { TraceabilityDataService, ClienteRecord } from '../../../../../core/serv
                 required
                 placeholder="Ej: Laboratorios Dermacare S.A.S."
                 class="form-field-control font-bold"
+                data-tour="cliente-razon-social"
               />
             </div>
 
@@ -84,6 +85,7 @@ import { TraceabilityDataService, ClienteRecord } from '../../../../../core/serv
                 required
                 placeholder="Ej: 900.874.221-5"
                 class="form-field-control font-mono font-bold"
+                data-tour="cliente-nit"
               />
             </div>
 
@@ -96,6 +98,7 @@ import { TraceabilityDataService, ClienteRecord } from '../../../../../core/serv
                 required
                 placeholder="Ej: Lic. Viviana Silva"
                 class="form-field-control font-bold"
+                data-tour="cliente-contacto"
               />
             </div>
 
@@ -108,6 +111,7 @@ import { TraceabilityDataService, ClienteRecord } from '../../../../../core/serv
                 required
                 placeholder="compras@cliente.com"
                 class="form-field-control"
+                data-tour="cliente-correo"
               />
             </div>
 
@@ -120,6 +124,7 @@ import { TraceabilityDataService, ClienteRecord } from '../../../../../core/serv
                 required
                 placeholder="+57 (4) 321-4455"
                 class="form-field-control font-mono"
+                data-tour="cliente-telefono"
               />
             </div>
 
@@ -132,6 +137,7 @@ import { TraceabilityDataService, ClienteRecord } from '../../../../../core/serv
                 required
                 placeholder="Medellín, Antioquia"
                 class="form-field-control"
+                data-tour="cliente-ciudad"
               />
             </div>
 
@@ -144,12 +150,13 @@ import { TraceabilityDataService, ClienteRecord } from '../../../../../core/serv
                 required
                 placeholder="Carrera 48 # 20 - 110, Zona Industrial"
                 class="form-field-control"
+                data-tour="cliente-direccion"
               />
             </div>
 
             <div class="form-field-group">
               <label class="form-field-label">Categoría Comercial de Cliente</label>
-              <select [(ngModel)]="cliente.categoria" name="categoria" class="form-field-control font-bold">
+              <select [(ngModel)]="cliente.categoria" name="categoria" class="form-field-control font-bold" data-tour="cliente-categoria">
                 <option value="Cliente Magistral VIP">Cliente Magistral VIP</option>
                 <option value="Distribuidor Nacional">Distribuidor Nacional</option>
                 <option value="Cadena de Clínicas">Cadena de Clínicas</option>
@@ -160,8 +167,8 @@ import { TraceabilityDataService, ClienteRecord } from '../../../../../core/serv
         </div>
 
         <div class="form-action-bar">
-          <a routerLink="/trazabilidad/comercial/clientes/registros" class="btn btn-secondary">Cancelar</a>
-          <button type="submit" class="btn btn-primary" [disabled]="isSaving()">
+          <a routerLink="/trazabilidad/comercial/clientes/registros" class="btn btn-secondary" data-tour="cliente-btn-cancelar">Cancelar</a>
+          <button type="submit" class="btn btn-primary" [disabled]="isSaving()" data-tour="cliente-btn-guardar">
             <svg *ngIf="!isSaving()" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
               <polyline points="17 21 17 13 7 13 7 21"></polyline>

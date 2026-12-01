@@ -10,7 +10,7 @@ import { TraceabilityDataService, ProductoRecord } from '../../../../../core/ser
   imports: [CommonModule, FormsModule, RouterLink],
   template: `
     <div class="page-container">
-      <header class="station-header">
+      <header class="station-header" data-tour="productos-registros-header">
         <div class="station-header-main">
           <div class="station-badge-icon">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -40,7 +40,7 @@ import { TraceabilityDataService, ProductoRecord } from '../../../../../core/ser
 
       <div class="filter-card">
         <div class="filter-grid">
-          <div class="search-input-wrap">
+          <div class="search-input-wrap" data-tour="productos-search">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <circle cx="11" cy="11" r="8"></circle>
               <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
@@ -54,7 +54,7 @@ import { TraceabilityDataService, ProductoRecord } from '../../../../../core/ser
           </div>
 
           <div class="filter-group-right">
-            <select class="filter-select" [(ngModel)]="filtroLinea">
+            <select class="filter-select" [(ngModel)]="filtroLinea" data-tour="productos-filtro-linea">
               <option value="TODOS">Todas las líneas</option>
               <option value="BioTrace Derma Care">BioTrace Derma Care</option>
               <option value="BioTrace Barrier Repair">BioTrace Barrier Repair</option>
@@ -76,7 +76,7 @@ import { TraceabilityDataService, ProductoRecord } from '../../../../../core/ser
       <div class="table-card">
         <div class="table-responsive">
           <table class="data-table">
-            <thead>
+            <thead data-tour="productos-tabla-header">
               <tr>
                 <th>Código Galénico</th>
                 <th>Nombre del Producto</th>
@@ -86,7 +86,7 @@ import { TraceabilityDataService, ProductoRecord } from '../../../../../core/ser
                 <th>Lote Estándar</th>
                 <th>Ingredientes</th>
                 <th>Estado</th>
-                <th style="text-align: right;">Acciones</th>
+                <th style="text-align: right;" data-tour="productos-tabla-acciones">Acciones</th>
               </tr>
             </thead>
             <tbody>

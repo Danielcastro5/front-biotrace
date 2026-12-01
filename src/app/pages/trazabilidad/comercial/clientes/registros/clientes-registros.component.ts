@@ -10,7 +10,7 @@ import { TraceabilityDataService, ClienteRecord } from '../../../../../core/serv
   imports: [CommonModule, FormsModule, RouterLink],
   template: `
     <div class="page-container">
-      <header class="station-header">
+      <header class="station-header" data-tour="clientes-registros-header">
         <div class="station-header-main">
           <div class="station-badge-icon">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -30,7 +30,7 @@ import { TraceabilityDataService, ClienteRecord } from '../../../../../core/serv
           </div>
         </div>
 
-        <a routerLink="/trazabilidad/comercial/clientes/formato" class="btn btn-primary">
+        <a routerLink="/trazabilidad/comercial/clientes/formato" class="btn btn-primary" data-tour="clientes-btn-nuevo">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <line x1="12" y1="5" x2="12" y2="19"></line>
             <line x1="5" y1="12" x2="19" y2="12"></line>
@@ -41,7 +41,7 @@ import { TraceabilityDataService, ClienteRecord } from '../../../../../core/serv
 
       <div class="filter-card">
         <div class="filter-grid">
-          <div class="search-input-wrap">
+          <div class="search-input-wrap" data-tour="clientes-search">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <circle cx="11" cy="11" r="8"></circle>
               <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
@@ -55,7 +55,7 @@ import { TraceabilityDataService, ClienteRecord } from '../../../../../core/serv
           </div>
 
           <div class="filter-group-right">
-            <select class="filter-select" [(ngModel)]="filtroCiudad">
+            <select class="filter-select" [(ngModel)]="filtroCiudad" data-tour="clientes-filtro-ciudad">
               <option value="TODOS">Todas las ciudades</option>
               <option value="Medellín">Medellín</option>
               <option value="Bogotá">Bogotá</option>
@@ -77,7 +77,7 @@ import { TraceabilityDataService, ClienteRecord } from '../../../../../core/serv
       <div class="table-card">
         <div class="table-responsive">
           <table class="data-table">
-            <thead>
+            <thead data-tour="clientes-tabla-header">
               <tr>
                 <th>Código</th>
                 <th>Razón Social</th>
@@ -87,7 +87,7 @@ import { TraceabilityDataService, ClienteRecord } from '../../../../../core/serv
                 <th>Ciudad</th>
                 <th>Categoría</th>
                 <th>Estado</th>
-                <th style="text-align: right;">Acciones</th>
+                <th style="text-align: right;" data-tour="clientes-tabla-acciones">Acciones</th>
               </tr>
             </thead>
             <tbody>
