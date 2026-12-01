@@ -13,6 +13,8 @@ Cada paso de una página operativa distingue internamente:
 **Pautas de redacción en el tour:**
 - **Sin etiquetas técnicas:** NO uses el encabezado ni la etiqueta literal `"Automatización de BioTrace:"` en ningún paso del tour. Explica en lenguaje natural y directo qué hace el usuario y qué ocurre al ejecutar la acción.
 - **Sin tecnicismos:** Evita términos técnicos o de jerga como `"in-situ"` (usa en su lugar expresiones directas como *"sin salir de esta pantalla"* o *"directamente aquí"*). Tampoco muestres códigos de estación internos (`EST-CLI-01`, etc.) al usuario.
+- **Concisión en vistas `formato`:** Mantén los globos de campos en `formato` breves y directos (máximo 2 bloques cortos: qué llena el usuario y qué automatiza el sistema, con una advertencia de una frase cuando haya riesgo de perder datos; no aplica a Cancelar ni Guardar), evitando explicaciones largas que desborden el ancho lateral y sin enumerar valores iniciales ni fechas por defecto informativas que puedan confundir.
+- **Sin formatos internos innecesarios:** Evita incluir formatos internos entre paréntesis como `(GUIA-SALIDA-XXXX)` o etiquetas de estado secundarias cuando recarguen la lectura del globo.
 ## Regla de Veracidad
 El mapa de módulos describe el comportamiento ESPERADO, no confirmado.
 - Antes de escribir un paso, verifica cada automatización en el `.component.ts`, su plantilla y los servicios que usa (campos `readonly`, valores por defecto, señales `computed()`, validaciones, llamadas HTTP).
@@ -39,8 +41,8 @@ El mapa de módulos describe el comportamiento ESPERADO, no confirmado.
   - *Usuario:* en `formato` define especificaciones técnicas (nombre, presentación, tamaño de lote base en Kg, línea y registro Invima; el código galénico viene pre-sugerido como `PRD-XXX` y es editable) y compone la fórmula agregando materias primas con su porcentaje; en `registros` consulta el catálogo, busca en tiempo real, filtra por línea o ejecuta acciones de ver ficha técnica, editar o eliminar.
   - *Sistema:* en `formato` calcula automáticamente la dosificación en Kg por lote en tiempo real según el porcentaje, emite advertencia visual del balance de masa al 100% (sin bloquear el guardado), asigna estado inicial **Activo**, habilita el producto para órdenes de pedido y reactores, y redirige al catálogo; en `registros` filtra instantáneamente en memoria al escribir. (Nota: `formato` es exclusivo para alta; la edición se realiza mediante modal en `registros`).
 - **Órdenes de Pedido:** `/trazabilidad/comercial/pedidos/registros` y `/trazabilidad/comercial/pedidos/formato`
-  - *Usuario:* selecciona cliente homologado, agrega productos, cantidades y fecha de entrega; filtra estados de despacho.
-  - *Sistema:* genera el consecutivo, calcula subtotales y totales, y vincula la demanda con producción y salida.
+  - *Usuario:* en `formato` selecciona un cliente, elige un único producto del catálogo, ingresa cantidad en unidades, ajusta si lo requiere el número de pedido (`PED-2026-XXX` pre-sugerido editable), el lote de fabricación asignado (`LOT-...` editable), el tamaño estimado del lote en Kg, las fechas de pedido y entrega requerida, y observaciones opcionales; en `registros` busca en tiempo real, filtra por estado de salida o ejecuta acciones por fila (Dar Salida, ver detalle con enlace a Trazabilidad 360°, editar o eliminar).
+  - *Sistema:* en `formato` preselecciona el primer cliente y primer producto al abrir, asigna fechas por defecto (hoy y +14 días), al cambiar de producto actualiza automáticamente el tamaño del lote en Kg (`tamanoLoteEstandar`) y regenera el lote asignado (`LOT-<CODIGO>-2026-XXX`, sobrescribiendo ediciones previas), y al guardar asigna estado inicial **En Proceso** sin validar stock ni calcular precios/subtotales, redirigiendo a `registros`. En `registros`, al pulsar **Dar Salida** genera de forma inmediata la guía `GUIA-SALIDA-XXXX` sin pedir confirmación y pasa el estado a **Despachado (Salida Autorizada)**. (Nota: `formato` es exclusivo para alta; la edición se realiza mediante modal en `registros`).
 ### 2. Estaciones de Producción
 - **Ingreso de Materia Prima:** `/trazabilidad/estaciones/materia-prima/ingreso/registros` y `/trazabilidad/estaciones/materia-prima/ingreso/formato`
   - *Usuario:* selecciona insumo y proveedor homologado; ingresa lote del fabricante, cantidad, precio unitario, criterios organolépticos, COA, dictamen inicial (Aprobado / Cuarentena / Rechazado) y condiciones de recepción.
@@ -84,7 +86,7 @@ El mapa de módulos describe el comportamiento ESPERADO, no confirmado.
 - [x] Panel Principal (`/trazabilidad/inicio`)
 - [x] Clientes (`registros` y `formato`)
 - [x] Productos (`registros` y `formato`)
-- [ ] Órdenes de Pedido (`registros` y `formato`)
+- [x] Órdenes de Pedido (`registros` y `formato`)
 - [ ] Ingreso de Materia Prima (`registros` y `formato`)
 - [ ] Consumo de Materia Prima (`registros` y `formato`)
 - [ ] Inventario de Materias Primas (`inventario`)

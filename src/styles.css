@@ -266,3 +266,13 @@ a {
     max-width: 90vw;
   }
 }
+
+.driver-popover.tour-popover-pedidos {
+  max-width: 280px;
+}
+
+@media (max-width: 768px) {
+  .driver-popover.tour-popover-pedidos {
+    max-width: 90vw;
+  }
+}

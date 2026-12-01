@@ -10,7 +10,7 @@ import { TraceabilityDataService, PedidoRecord } from '../../../../../core/servi
   imports: [CommonModule, FormsModule, RouterLink],
   template: `
     <div class="page-container">
-      <header class="station-header">
+      <header class="station-header" data-tour="pedidos-registros-header">
         <div class="station-header-main">
           <div class="station-badge-icon">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -40,7 +40,7 @@ import { TraceabilityDataService, PedidoRecord } from '../../../../../core/servi
 
       <div class="filter-card">
         <div class="filter-grid">
-          <div class="search-input-wrap">
+          <div class="search-input-wrap" data-tour="pedidos-search">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <circle cx="11" cy="11" r="8"></circle>
               <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
@@ -54,7 +54,7 @@ import { TraceabilityDataService, PedidoRecord } from '../../../../../core/servi
           </div>
 
           <div class="filter-group-right">
-            <select class="filter-select" [(ngModel)]="filtroEstado">
+            <select class="filter-select" [(ngModel)]="filtroEstado" data-tour="pedidos-filtro-estado">
               <option value="TODOS">Todos los estados</option>
               <option value="Despachado (Salida Autorizada)">Despachado (Salida)</option>
               <option value="Listo para Despacho">Listo para Despacho</option>
@@ -76,7 +76,7 @@ import { TraceabilityDataService, PedidoRecord } from '../../../../../core/servi
       <div class="table-card">
         <div class="table-responsive">
           <table class="data-table">
-            <thead>
+            <thead data-tour="pedidos-tabla-header">
               <tr>
                 <th>N° Pedido</th>
                 <th>Cliente Comercial</th>
@@ -86,7 +86,7 @@ import { TraceabilityDataService, PedidoRecord } from '../../../../../core/servi
                 <th>Fecha Pedido</th>
                 <th>Fecha Entrega</th>
                 <th>Estado de Salida</th>
-                <th style="text-align: right;">Acciones</th>
+                <th style="text-align: right;" data-tour="pedidos-tabla-acciones">Acciones</th>
               </tr>
             </thead>
             <tbody>

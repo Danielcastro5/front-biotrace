@@ -36,6 +36,13 @@ export class TourService {
       case '/trazabilidad/comercial/productos/formato':
         await this.iniciarGuiaProductosFormato();
         break;
+      case '/trazabilidad/comercial/pedidos':
+      case '/trazabilidad/comercial/pedidos/registros':
+        await this.iniciarGuiaPedidosRegistros();
+        break;
+      case '/trazabilidad/comercial/pedidos/formato':
+        await this.iniciarGuiaPedidosFormato();
+        break;
       default:
         this.mostrarAvisoGuiaNoDisponible();
         break;
@@ -454,6 +461,137 @@ export class TourService {
         popover: {
           title: 'Guardar Producto & Fórmula',
           description: 'Haz clic aquí una vez completadas las especificaciones y la fórmula (se requiere al menos una materia prima). Al guardar, el producto queda registrado con estado Activo en el catálogo, listo para asociarse a órdenes de pedido y reactores, y el sistema te redirige a la lista de registros.'
+        }
+      }
+    ];
+
+    const activeSteps: DriveStep[] = allSteps.filter(step => {
+      if (typeof step.element === 'function') {
+        return !!(step.element as () => Element | null)();
+      }
+      if (typeof step.element === 'string') {
+        return !!document.querySelector(step.element);
+      }
+      return true;
+    });
+
+    if (activeSteps.length === 0) {
+      return;
+    }
+
+    const driverObj = driver({
+      nextBtnText: 'Siguiente',
+      prevBtnText: 'Anterior',
+      doneBtnText: 'Finalizar',
+      showProgress: true,
+      allowClose: true,
+      steps: activeSteps
+    });
+
+    driverObj.drive();
+  }
+
+  /**
+   * Recorrido contextual para Órdenes de Pedido & Salida (Registros).
+   * Ruta: /trazabilidad/comercial/pedidos/registros
+   */
+  async iniciarGuiaPedidosRegistros(): Promise<void> {
+    await this.esperarElemento('[data-tour="pedidos-registros-header"]', 2000);
+
+    const allSteps: DriveStep[] = [
+      {
+        element: () => document.querySelector('[data-tour="pedidos-registros-header"]') as Element,
+        popover: {
+          title: 'Órdenes de Pedido & Salida',
+          description: 'En esta pantalla puedes consultar las órdenes de pedido registradas, buscar o filtrar por estado de salida, autorizar su despacho, editar o eliminar órdenes y abrir el formulario para crear un nuevo pedido.'
+        }
+      },
+      {
+        element: () => document.querySelector('[data-tour="pedidos-search"]') as Element,
+        popover: {
+          title: 'Búsqueda en Tiempo Real',
+          description: 'Escribe aquí para buscar por número de pedido, nombre del cliente, producto solicitado o lote asignado; los resultados se filtran automáticamente mientras escribes.'
+        }
+      },
+      {
+        element: () => document.querySelector('[data-tour="pedidos-filtro-estado"]') as Element,
+        popover: {
+          title: 'Filtro por Estado de Salida',
+          description: 'Selecciona un estado en el menú desplegable (En Proceso, Listo para Despacho o Despachado) para acotar el listado. Cuando hay texto en la búsqueda o un estado activo, aparece el botón "Limpiar" para restablecer los filtros.'
+        }
+      },
+      {
+        element: () => document.querySelector('[data-tour="pedidos-tabla-header"]') as Element,
+        popover: {
+          title: 'Columnas de Seguimiento',
+          description: 'Consulta la información clave de cada pedido: número de pedido, cliente comercial, producto solicitado, unidades, lote asignado, fecha de pedido, fecha de entrega requerida y estado de salida.'
+        }
+      },
+      {
+        element: () => document.querySelector('[data-tour="pedidos-tabla-acciones"]') as Element,
+        popover: {
+          title: 'Acciones por Pedido',
+          description: 'En la fila de cada pedido verás las acciones disponibles (cuando la tabla tiene registros):<br>• <strong>✓ Dar Salida:</strong> solo aparece en pedidos aún no despachados; al pulsarlo genera de inmediato una guía y pasa el estado a <em>Despachado</em> sin pedir confirmación.<br>• <strong>Ver detalle (ojo):</strong> abre la ficha con el comprobante de salida y un botón para ir a su <strong>Trazabilidad 360°</strong>.<br>• <strong>Editar (lápiz):</strong> modifica los datos, estado o guía del pedido sin salir de esta pantalla.<br>• <strong>Eliminar (papelera):</strong> abre una confirmación irreversible antes de borrar la orden.'
+        }
+      }
+    ];
+
+    const activeSteps: DriveStep[] = allSteps.filter(step => {
+      if (typeof step.element === 'function') {
+        return !!(step.element as () => Element | null)();
+      }
+      if (typeof step.element === 'string') {
+        return !!document.querySelector(step.element);
+      }
+      return true;
+    });
+
+    if (activeSteps.length === 0) {
+      return;
+    }
+
+    const driverObj = driver({
+      nextBtnText: 'Siguiente',
+      prevBtnText: 'Anterior',
+      doneBtnText: 'Finalizar',
+      showProgress: true,
+      allowClose: true,
+      steps: activeSteps
+    });
+
+    driverObj.drive();
+  }
+
+  /**
+   * Recorrido contextual para Creación de Órdenes de Pedido (Formato).
+   * Ruta: /trazabilidad/comercial/pedidos/formato
+   */
+  async iniciarGuiaPedidosFormato(): Promise<void> {
+    await this.esperarElemento('[data-tour="pedidos-form-datos"]', 2000);
+
+    const allSteps: DriveStep[] = [
+      {
+        element: () => document.querySelector('[data-tour="pedidos-form-datos"]') as Element,
+        popover: {
+          title: 'Información de la Orden & Cliente',
+          description: '• <strong>Diligencia (*):</strong> selecciona el <strong>Cliente</strong>, el <strong>Producto</strong>, la <strong>Cantidad (Unidades)</strong> y verifica las fechas. <em>Opcional:</em> Observaciones.<br>• <strong>BioTrace sugiere (editable):</strong> <strong>Número de Pedido</strong>, <strong>Lote</strong> y <strong>Tamaño (Kg)</strong>. Si cambias el producto, revisa el Lote y los Kg.',
+          side: 'left',
+          align: 'start',
+          popoverClass: 'tour-popover-pedidos'
+        }
+      },
+      {
+        element: () => document.querySelector('[data-tour="pedido-btn-cancelar"]') as Element,
+        popover: {
+          title: 'Cancelar Registro',
+          description: 'Si no quieres continuar o no te corresponde hacer este registro, haz clic en Cancelar. Descarta lo escrito sin pedir confirmación y te devuelve al listado de órdenes de pedido.'
+        }
+      },
+      {
+        element: () => document.querySelector('[data-tour="pedido-btn-guardar"]') as Element,
+        popover: {
+          title: 'Crear Orden de Pedido',
+          description: 'Haz clic aquí una vez completados los campos obligatorios. Al guardar, la orden se registra en estado <em>En Proceso</em> sin validar existencias en bodega ni calcular precios, y el sistema te redirige al listado de pedidos.'
         }
       }
     ];
