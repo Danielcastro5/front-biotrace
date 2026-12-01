@@ -10,16 +10,41 @@ export class TourService {
   private router = inject(Router);
   private ui = inject(UiStateService);
 
+  /**
+   * Enrutador contextual de guías interactivas según la ruta activa.
+   * Evalúa this.router.url sin parámetros de búsqueda (?query) ni fragmentos (#hash).
+   */
   async iniciarGuiaPrincipal(): Promise<void> {
-    // 1. Preparación inicial:
-    // Navegar a /trazabilidad/inicio si no estamos ahí y esperar a que aparezca .welcome-header
-    const currentPath = this.router.url.split('?')[0];
+    const rawUrl = this.router.url;
+    const currentPath = rawUrl.split(/[?#]/)[0];
+
+    switch (currentPath) {
+      case '/trazabilidad/inicio':
+        await this.iniciarGuiaInicio();
+        break;
+      case '/trazabilidad/comercial/clientes':
+      case '/trazabilidad/comercial/clientes/registros':
+        await this.iniciarGuiaClientesRegistros();
+        break;
+      case '/trazabilidad/comercial/clientes/formato':
+        await this.iniciarGuiaClientesFormato();
+        break;
+      default:
+        this.mostrarAvisoGuiaNoDisponible();
+        break;
+    }
+  }
+
+  /**
+   * Recorrido general de orientación (12 pasos) para el Panel Principal.
+   * Ruta: /trazabilidad/inicio
+   */
+  async iniciarGuiaInicio(): Promise<void> {
+    const currentPath = this.router.url.split(/[?#]/)[0];
     if (currentPath !== '/trazabilidad/inicio') {
       await this.router.navigateByUrl('/trazabilidad/inicio');
-      await this.esperarElemento('.welcome-header', 2000);
-    } else {
-      await this.esperarElemento('.welcome-header', 2000);
     }
+    await this.esperarElemento('.welcome-header', 2000);
 
     // Esperar también (máximo ~2 s) a .kpi-section y .stations-section
     await Promise.all([
@@ -35,7 +60,7 @@ export class TourService {
 
     let driverObj!: Driver;
 
-    // 2. Definición de todos los pasos
+    // Definición de los 12 pasos de orientación
     const allSteps: DriveStep[] = [
       // Paso 1
       {
@@ -156,7 +181,7 @@ export class TourService {
     ];
 
     // Filtrar con document.querySelector SOLO los pasos cuyo elemento existe desde el inicio.
-    // NO filtrar los pasos 5 y 7 que son funciones.
+    // NO filtrar los pasos 5 y 7 que son funciones diferidas tras expandir acordeones.
     const activeSteps: DriveStep[] = allSteps.filter(step => {
       if (typeof step.element === 'string') {
         return !!document.querySelector(step.element);
@@ -177,6 +202,154 @@ export class TourService {
       steps: activeSteps
     });
 
+    driverObj.drive();
+  }
+
+  /**
+   * Recorrido contextual para Directorio de Clientes (Registros).
+   * Ruta: /trazabilidad/comercial/clientes/registros
+   */
+  async iniciarGuiaClientesRegistros(): Promise<void> {
+    await this.esperarElemento('[data-tour="clientes-registros-header"]', 2000);
+
+    const allSteps: DriveStep[] = [
+      {
+        element: () => document.querySelector('[data-tour="clientes-registros-header"]') as Element,
+        popover: {
+          title: 'Directorio de Clientes',
+          description: 'En esta pantalla puedes consultar el directorio de clientes, buscar, editar o eliminar registros y abrir el formulario para crear uno nuevo.'
+        }
+      },
+      {
+        element: () => document.querySelector('[data-tour="clientes-search"]') as Element,
+        popover: {
+          title: 'Búsqueda en Tiempo Real',
+          description: 'Escribe aquí para buscar por razón social, NIT, persona de contacto, correo electrónico o código; los resultados se filtran automáticamente mientras escribes.'
+        }
+      },
+      {
+        element: () => document.querySelector('[data-tour="clientes-filtro-ciudad"]') as Element,
+        popover: {
+          title: 'Filtro por Ciudad',
+          description: 'Selecciona una ciudad en el menú para acotar la lista a una sede específica. Usa el botón "Limpiar" para restablecer todos los filtros.'
+        }
+      },
+      {
+        element: () => document.querySelector('[data-tour="clientes-tabla-header"]') as Element,
+        popover: {
+          title: 'Columnas del Directorio',
+          description: 'Consulta los datos principales de cada cuenta: código asignado, datos fiscales, persona de contacto, correo, ciudad, categoría comercial y estado (Activo o Inactivo).'
+        }
+      },
+      {
+        element: () => document.querySelector('[data-tour="clientes-tabla-acciones"]') as Element,
+        popover: {
+          title: 'Acciones Disponibles',
+          description: 'Cada cliente cuenta con tres acciones rápidas en su fila:<br>• <strong>Ver detalle (ojo):</strong> abre una ficha con la dirección de despacho y datos comerciales.<br>• <strong>Editar (lápiz):</strong> modifica la información del cliente sin salir de esta pantalla.<br>• <strong>Eliminar (papelera):</strong> da de baja la cuenta del directorio previa confirmación.'
+        }
+      }
+    ];
+
+    const activeSteps: DriveStep[] = allSteps.filter(step => {
+      if (typeof step.element === 'function') {
+        return !!(step.element as () => Element | null)();
+      }
+      if (typeof step.element === 'string') {
+        return !!document.querySelector(step.element);
+      }
+      return true;
+    });
+
+    if (activeSteps.length === 0) {
+      return;
+    }
+
+    const driverObj = driver({
+      nextBtnText: 'Siguiente',
+      prevBtnText: 'Anterior',
+      doneBtnText: 'Finalizar',
+      showProgress: true,
+      allowClose: true,
+      steps: activeSteps
+    });
+
+    driverObj.drive();
+  }
+
+  /**
+   * Recorrido contextual para Alta de Clientes (Formato).
+   * Ruta: /trazabilidad/comercial/clientes/formato
+   */
+  async iniciarGuiaClientesFormato(): Promise<void> {
+    await this.esperarElemento('[data-tour="clientes-form-datos"]', 2000);
+
+    const allSteps: DriveStep[] = [
+      {
+        element: () => document.querySelector('[data-tour="clientes-form-datos"]') as Element,
+        popover: {
+          title: 'Datos de la Empresa / Razón Social',
+          description: 'Diligencia la información comercial y fiscal de la empresa antes de guardar. Debes completar todos los campos obligatorios:<br><br>• <strong>Obligatorios (*):</strong> Razón Social, NIT, Persona de Contacto, Correo Electrónico, Teléfono/PBX, Ciudad/Departamento y Dirección de Despacho.<br>• <strong>Preseleccionado:</strong> Categoría Comercial (<em>Cliente Magistral VIP</em>), puedes cambiarla según el perfil.',
+          side: 'left',
+          align: 'start',
+          popoverClass: 'tour-popover-form-datos'
+        }
+      },
+      {
+        element: () => document.querySelector('[data-tour="cliente-btn-guardar"]') as Element,
+        popover: {
+          title: 'Guardar Cliente',
+          description: 'Haz clic aquí una vez completados los campos obligatorios. Al guardar, BioTrace genera el código del cliente (CLI-2026-XXX), lo deja Activo para pedidos y te lleva al directorio.'
+        }
+      }
+    ];
+
+    const activeSteps: DriveStep[] = allSteps.filter(step => {
+      if (typeof step.element === 'function') {
+        return !!(step.element as () => Element | null)();
+      }
+      if (typeof step.element === 'string') {
+        return !!document.querySelector(step.element);
+      }
+      return true;
+    });
+
+    if (activeSteps.length === 0) {
+      return;
+    }
+
+    const driverObj = driver({
+      nextBtnText: 'Siguiente',
+      prevBtnText: 'Anterior',
+      doneBtnText: 'Finalizar',
+      showProgress: true,
+      allowClose: true,
+      steps: activeSteps
+    });
+
+    driverObj.drive();
+  }
+
+  /**
+   * Muestra un aviso amigable cuando la pantalla activa aún no cuenta con recorrido específico.
+   * No navega a ninguna otra ruta ni genera excepciones en consola.
+   */
+  private mostrarAvisoGuiaNoDisponible(): void {
+    const guideBtn = document.querySelector('.guide-btn');
+    const driverObj = driver({
+      nextBtnText: 'Entendido',
+      doneBtnText: 'Entendido',
+      allowClose: true,
+      steps: [
+        {
+          element: guideBtn ? '.guide-btn' : undefined,
+          popover: {
+            title: 'Guía Interactiva en Preparación',
+            description: 'La guía interactiva para esta sección se encuentra en proceso de implementación. Muy pronto estará disponible para este módulo operativo.',
+            doneBtnText: 'Entendido'
+          }
+        }
+      ]
+    });
     driverObj.drive();
   }
 
