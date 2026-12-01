@@ -38,7 +38,7 @@ import {
           </div>
         </div>
 
-        <div class="station-header-actions">
+        <div class="station-header-actions" data-tour="inventario-header-actions">
           <button type="button" (click)="exportarCsv()" class="btn btn-secondary" title="Exportar inventario a Excel/CSV">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
@@ -78,7 +78,7 @@ import {
       </div>
 
       <!-- 2. TARJETAS KPI DE STOCK GENERAL -->
-      <section class="kpi-grid">
+      <section class="kpi-grid" data-tour="inventario-kpis">
         <!-- KPI 1: Stock Total Disponible -->
         <div class="kpi-card">
           <div class="kpi-icon-box kpi-icon--cyan">
@@ -160,7 +160,7 @@ import {
       <section class="filter-card">
         <div class="filter-controls-row">
           <!-- Búsqueda en texto -->
-          <div class="search-input-wrap">
+          <div class="search-input-wrap" data-tour="inventario-search">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <circle cx="11" cy="11" r="8"></circle>
               <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
@@ -174,7 +174,7 @@ import {
           </div>
 
           <!-- Filtros de Estado de Stock -->
-          <div class="status-pills-group">
+          <div class="status-pills-group" data-tour="inventario-filtros">
             <button
               type="button"
               class="pill-filter-btn"
@@ -233,7 +233,7 @@ import {
 
         <div class="table-responsive">
           <table class="data-table">
-            <thead>
+            <thead data-tour="inventario-tabla-header">
               <tr>
                 <th style="min-width: 140px;">Lote Interno</th>
                 <th style="min-width: 220px;">Materia Prima / Insumo</th>
@@ -244,7 +244,7 @@ import {
                 <th style="width: 140px; text-align: right;">Saldo Disponible</th>
                 <th style="min-width: 160px;">% Restante</th>
                 <th style="min-width: 140px; text-align: center;">Estado Stock</th>
-                <th style="width: 100px; text-align: right;">Acciones</th>
+                <th style="width: 100px; text-align: right;" data-tour="inventario-tabla-acciones">Acciones</th>
               </tr>
             </thead>
             <tbody>

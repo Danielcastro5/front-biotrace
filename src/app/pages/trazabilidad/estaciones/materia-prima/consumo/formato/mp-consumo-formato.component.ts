@@ -86,7 +86,7 @@ interface ConsumoDetalleForm {
       <form (ngSubmit)="guardarConsumo()" class="form-flow">
         
         <!-- SECCIÓN 1: SELECCIONAR PEDIDO -->
-        <div class="form-card-box">
+        <div class="form-card-box" data-tour="consumo-form-pedido">
           <div class="form-card-box__header">
             <div class="form-card-box__num">1</div>
             <div>
@@ -140,7 +140,7 @@ interface ConsumoDetalleForm {
         </div>
 
         <!-- SECCIÓN 2: PARÁMETROS DE DESTINO Y EQUIPO -->
-        <div class="form-card-box">
+        <div class="form-card-box" data-tour="consumo-form-equipo">
           <div class="form-card-box__header">
             <div class="form-card-box__num">2</div>
             <div>
@@ -184,7 +184,7 @@ interface ConsumoDetalleForm {
         </div>
 
         <!-- SECCIÓN 3: TABLA DE DOSIFICACIÓN Y PESADA SEGÚN FÓRMULA -->
-        <div class="form-card-box table-card-box">
+        <div class="form-card-box table-card-box" data-tour="consumo-form-dosificacion">
           <div class="table-card-box__header">
             <div>
               <div style="display: flex; align-items: center; gap: 8px;">
@@ -372,7 +372,7 @@ interface ConsumoDetalleForm {
 
         <!-- BARRA FINAL DE ACCIONES -->
         <div class="form-action-bar">
-          <a routerLink="/trazabilidad/estaciones/materia-prima/consumo/registros" class="btn btn-secondary">
+          <a routerLink="/trazabilidad/estaciones/materia-prima/consumo/registros" class="btn btn-secondary" data-tour="consumo-btn-cancelar">
             Cancelar
           </a>
           <button
@@ -380,6 +380,7 @@ interface ConsumoDetalleForm {
             class="btn btn-primary"
             [disabled]="isSaving() || componentes.length === 0 || hasStockError()"
             [title]="hasStockError() ? 'Corrige los errores de stock para habilitar el guardado' : 'Guardar consumo y descontar inventario'"
+            data-tour="consumo-btn-guardar"
           >
             <svg *ngIf="!isSaving()" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>

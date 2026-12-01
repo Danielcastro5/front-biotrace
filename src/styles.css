@@ -276,3 +276,41 @@ a {
     max-width: 90vw;
   }
 }
+
+.driver-popover.tour-popover-ingreso,
+.driver-popover.tour-popover-consumo,
+.driver-popover.tour-popover-inventario {
+  max-width: 280px;
+}
+
+@media (max-width: 768px) {
+  .driver-popover.tour-popover-ingreso,
+  .driver-popover.tour-popover-consumo,
+  .driver-popover.tour-popover-inventario {
+    max-width: 90vw;
+  }
+}
+
+.driver-popover.tour-popover-inventario-resumen {
+  max-width: 355px;
+}
+
+@media (min-width: 769px) {
+  .driver-popover.tour-popover-inventario-resumen {
+    position: fixed !important;
+    top: 315px !important;
+    right: 36px !important;
+    left: auto !important;
+    bottom: auto !important;
+  }
+
+  .driver-popover.tour-popover-inventario-resumen .driver-popover-arrow {
+    display: none !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .driver-popover.tour-popover-inventario-resumen {
+    max-width: 92vw;
+  }
+}

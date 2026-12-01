@@ -43,6 +43,23 @@ export class TourService {
       case '/trazabilidad/comercial/pedidos/formato':
         await this.iniciarGuiaPedidosFormato();
         break;
+      case '/trazabilidad/estaciones/materia-prima/ingreso':
+      case '/trazabilidad/estaciones/materia-prima/ingreso/registros':
+        await this.iniciarGuiaIngresoRegistros();
+        break;
+      case '/trazabilidad/estaciones/materia-prima/ingreso/formato':
+        await this.iniciarGuiaIngresoFormato();
+        break;
+      case '/trazabilidad/estaciones/materia-prima/consumo':
+      case '/trazabilidad/estaciones/materia-prima/consumo/registros':
+        await this.iniciarGuiaConsumoRegistros();
+        break;
+      case '/trazabilidad/estaciones/materia-prima/consumo/formato':
+        await this.iniciarGuiaConsumoFormato();
+        break;
+      case '/trazabilidad/estaciones/materia-prima/inventario':
+        await this.iniciarGuiaInventario();
+        break;
       default:
         this.mostrarAvisoGuiaNoDisponible();
         break;
@@ -596,6 +613,323 @@ export class TourService {
       }
     ];
 
+    const activeSteps: DriveStep[] = allSteps.filter(step => {
+      if (typeof step.element === 'function') {
+        return !!(step.element as () => Element | null)();
+      }
+      if (typeof step.element === 'string') {
+        return !!document.querySelector(step.element);
+      }
+      return true;
+    });
+
+    if (activeSteps.length === 0) {
+      return;
+    }
+
+    const driverObj = driver({
+      nextBtnText: 'Siguiente',
+      prevBtnText: 'Anterior',
+      doneBtnText: 'Finalizar',
+      showProgress: true,
+      allowClose: true,
+      steps: activeSteps
+    });
+
+    driverObj.drive();
+  }
+
+  /**
+   * Recorrido contextual para Ingreso de Materia Prima (Registros).
+   * Ruta: /trazabilidad/estaciones/materia-prima/ingreso/registros
+   */
+  async iniciarGuiaIngresoRegistros(): Promise<void> {
+    await this.esperarElemento('[data-tour="ingreso-registros-header"]', 2000);
+
+    const allSteps: DriveStep[] = [
+      {
+        element: () => document.querySelector('[data-tour="ingreso-registros-header"]') as Element,
+        popover: {
+          title: 'Registros de Ingreso de Materia Prima',
+          description: 'En esta pantalla puedes consultar los lotes de materias primas recibidos, buscar, editar o eliminar registros y abrir el formulario para registrar una nueva entrada.'
+        }
+      },
+      {
+        element: () => document.querySelector('[data-tour="ingreso-search"]') as Element,
+        popover: {
+          title: 'Búsqueda en Tiempo Real',
+          description: 'Escribe aquí para buscar por lote interno, nombre del insumo, proveedor, lote del proveedor o certificado de análisis; los resultados se filtran automáticamente mientras escribes.'
+        }
+      },
+      {
+        element: () => document.querySelector('[data-tour="ingreso-filtros"]') as Element,
+        popover: {
+          title: 'Filtros por Estado y Fecha',
+          description: 'Acota la lista seleccionando el estado de calidad (Aprobado, Cuarentena o Rechazado) o una fecha de recepción. Si activas algún filtro o texto de búsqueda, aparece el botón "Limpiar" para restablecer la vista.'
+        }
+      },
+      {
+        element: () => document.querySelector('[data-tour="ingreso-tabla-header"]') as Element,
+        popover: {
+          title: 'Columnas de Recepción',
+          description: 'Consulta los datos de cada entrada: lote interno, insumo y su código, proveedor, lote del proveedor, cantidad recibida, fechas de recepción y vencimiento, y estado de calidad.'
+        }
+      },
+      {
+        element: () => document.querySelector('[data-tour="ingreso-tabla-acciones"]') as Element,
+        popover: {
+          title: 'Acciones por Lote',
+          description: 'En la fila de cada registro (cuando la tabla tiene datos) dispones de tres acciones:<br>• <strong>Ver detalle (ojo):</strong> abre la ficha técnica con proveedor, valor total, certificado de análisis y observaciones.<br>• <strong>Editar (lápiz):</strong> modifica los datos del lote y recalcula su costo total sin salir de esta pantalla.<br>• <strong>Eliminar (papelera):</strong> abre una confirmación irreversible antes de retirar el lote del historial y del inventario.'
+        }
+      }
+    ];
+
+    this.lanzarTour(allSteps);
+  }
+
+  /**
+   * Recorrido contextual para Ingreso de Materia Prima (Formato).
+   * Ruta: /trazabilidad/estaciones/materia-prima/ingreso/formato
+   */
+  async iniciarGuiaIngresoFormato(): Promise<void> {
+    await this.esperarElemento('[data-tour="ingreso-form-identificacion"]', 2000);
+
+    const allSteps: DriveStep[] = [
+      {
+        element: () => document.querySelector('[data-tour="ingreso-form-identificacion"]') as Element,
+        popover: {
+          title: 'Identificación y Homologación',
+          description: '• <strong>Diligencia (*):</strong> elige el <strong>Código Interno</strong> (*) y el <strong>Proveedor Homologado</strong> (*); opcionalmente añade la Orden de Compra y el país.<br>• <strong>BioTrace completa:</strong> al elegir el código interno, asigna automáticamente la <strong>Materia Prima</strong> y su unidad de medida.',
+          side: 'left',
+          align: 'start',
+          popoverClass: 'tour-popover-ingreso'
+        }
+      },
+      {
+        element: () => document.querySelector('[data-tour="ingreso-form-lote-cantidad"]') as Element,
+        popover: {
+          title: 'Lote, Cantidad y Costo de Entrada',
+          description: '• <strong>Diligencia (*):</strong> ingresa el <strong>Lote del Fabricante</strong>, revisa o edita el <strong>Lote Interno</strong>, indica <strong>Cantidad Recibida</strong> y fechas de <strong>Recepción</strong> y <strong>Vencimiento</strong> (*); opcionalmente añade el precio unitario.<br>• <strong>BioTrace calcula:</strong> sugiere un lote interno editable y calcula en tiempo real el <strong>Valor Total de Entrada</strong> multiplicando cantidad por precio unitario.',
+          side: 'left',
+          align: 'start',
+          popoverClass: 'tour-popover-ingreso'
+        }
+      },
+      {
+        element: () => document.querySelector('[data-tour="ingreso-form-calidad"]') as Element,
+        popover: {
+          title: 'Criterios de Calidad y Dictamen',
+          description: '• <strong>Diligencia:</strong> registra aspecto, color, olor, pH o densidad y elige el estado inicial (<strong>Aprobado</strong>, <strong>En Cuarentena</strong> o <strong>Rechazado</strong>).<br>• <strong>Ten en cuenta:</strong> el espacio del certificado es solo informativo y no sube archivos; el lote queda registrado en bodega con el estado que elijas.',
+          side: 'left',
+          align: 'start',
+          popoverClass: 'tour-popover-ingreso'
+        }
+      },
+      {
+        element: () => document.querySelector('[data-tour="ingreso-form-despeje"]') as Element,
+        popover: {
+          title: 'Despeje de Área y Responsable',
+          description: '• <strong>Diligencia:</strong> registra opcionalmente el analista receptor, la temperatura, la humedad relativa y las observaciones de empaque y precinto.<br>• <strong>BioTrace registra:</strong> almacena estas condiciones junto con la ficha técnica del lote para su seguimiento posterior.',
+          side: 'left',
+          align: 'start',
+          popoverClass: 'tour-popover-ingreso'
+        }
+      },
+      {
+        element: () => document.querySelector('[data-tour="ingreso-btn-limpiar"]') as Element,
+        popover: {
+          title: 'Limpiar o Volver a Registros',
+          description: 'Si necesitas reiniciar o salir sin guardar:<br>• <strong>Limpiar Formulario:</strong> restablece únicamente el nombre del insumo, el lote del proveedor, el lote interno y la cantidad sin pedir confirmación.<br>• <strong>Ir a Ver Registros:</strong> descarta todo lo escrito sin pedir confirmación y te lleva al listado de ingresos.'
+        }
+      },
+      {
+        element: () => document.querySelector('[data-tour="ingreso-btn-guardar"]') as Element,
+        popover: {
+          title: 'Guardar y Registrar Entrada GMP',
+          description: 'Haz clic aquí al completar los campos obligatorios. El sistema registra la entrada en bodega e inventario y te redirige al listado de ingresos.'
+        }
+      }
+    ];
+
+    this.lanzarTour(allSteps);
+  }
+
+  /**
+   * Recorrido contextual para Consumo de Materia Prima (Registros).
+   * Ruta: /trazabilidad/estaciones/materia-prima/consumo/registros
+   */
+  async iniciarGuiaConsumoRegistros(): Promise<void> {
+    await this.esperarElemento('[data-tour="consumo-registros-header"]', 2000);
+
+    const allSteps: DriveStep[] = [
+      {
+        element: () => document.querySelector('[data-tour="consumo-registros-header"]') as Element,
+        popover: {
+          title: 'Registros de Consumo de Materia Prima',
+          description: 'En esta pantalla puedes consultar el historial de pesadas y dosificaciones en reactor vinculadas a pedidos, revisar balances, editar o eliminar registros y abrir el formulario para registrar un nuevo consumo.'
+        }
+      },
+      {
+        element: () => document.querySelector('[data-tour="consumo-search"]') as Element,
+        popover: {
+          title: 'Búsqueda en Tiempo Real',
+          description: 'Escribe aquí para buscar por código de consumo, número de pedido, lote asignado, producto, cliente u operador; la tabla se filtra automáticamente mientras escribes.'
+        }
+      },
+      {
+        element: () => document.querySelector('[data-tour="consumo-filtros"]') as Element,
+        popover: {
+          title: 'Filtros por Reactor y Fecha',
+          description: 'Filtra los consumos por reactor o por fecha de pesada. Cuando escribes en la búsqueda o activas algún filtro, aparece el botón "Limpiar" para restablecer la vista.'
+        }
+      },
+      {
+        element: () => document.querySelector('[data-tour="consumo-tabla-header"]') as Element,
+        popover: {
+          title: 'Columnas de Consumo',
+          description: 'Consulta los datos principales de cada registro: código de consumo, pedido vinculado, lote asignado, producto y cliente, equipo utilizado, fecha, cantidad de insumos dosificados, operador y estado de balance.'
+        }
+      },
+      {
+        element: () => document.querySelector('[data-tour="consumo-tabla-acciones"]') as Element,
+        popover: {
+          title: 'Acciones por Consumo',
+          description: 'En cada fila con registros dispones de tres acciones:<br>• <strong>Ver balance (ojo):</strong> abre el desglose completo con pesos teóricos, reales y balanza por insumo.<br>• <strong>Editar (lápiz):</strong> modifica el registro y sus ingredientes sin salir de esta pantalla.<br>• <strong>Eliminar (papelera):</strong> abre una confirmación irreversible que elimina el consumo y restaura automáticamente el saldo descontado en el inventario local.'
+        }
+      }
+    ];
+
+    this.lanzarTour(allSteps);
+  }
+
+  /**
+   * Recorrido contextual para Consumo de Materia Prima (Formato).
+   * Ruta: /trazabilidad/estaciones/materia-prima/consumo/formato
+   */
+  async iniciarGuiaConsumoFormato(): Promise<void> {
+    await this.esperarElemento('[data-tour="consumo-form-pedido"]', 2000);
+
+    const allSteps: DriveStep[] = [
+      {
+        element: () => document.querySelector('[data-tour="consumo-form-pedido"]') as Element,
+        popover: {
+          title: 'Seleccionar Orden de Pedido',
+          description: '• <strong>Diligencia (*):</strong> elige la <strong>Orden de Pedido Comercial</strong> a producir (si no seleccionas ninguna, puedes escribir manualmente el lote asignado).<br>• <strong>BioTrace completa:</strong> carga automáticamente el producto, el lote asignado y la fórmula del producto asignando lotes con saldo disponible en bodega.',
+          side: 'left',
+          align: 'start',
+          popoverClass: 'tour-popover-consumo'
+        }
+      },
+      {
+        element: () => document.querySelector('[data-tour="consumo-form-equipo"]') as Element,
+        popover: {
+          title: 'Equipo de Mezcla y Operador',
+          description: '• <strong>Diligencia (*):</strong> selecciona el <strong>Reactor o Marmita</strong>, confirma la <strong>Fecha de Pesada</strong> e ingresa el <strong>Operador Responsable</strong>; opcionalmente añade observaciones.<br>• <strong>BioTrace registra:</strong> vincula el equipo, fecha y responsable con las pesadas de cada lote para su trazabilidad.',
+          side: 'left',
+          align: 'start',
+          popoverClass: 'tour-popover-consumo'
+        }
+      },
+      {
+        element: () => document.querySelector('[data-tour="consumo-form-dosificacion"]') as Element,
+        popover: {
+          title: 'Dosificación y Control de Stock',
+          description: '• <strong>Diligencia (*):</strong> elige para cada insumo un <strong>Lote en Bodega</strong> e ingresa el <strong>Peso Real Consumido</strong> (puedes ajustar el teórico, la balanza o agregar y quitar insumos).<br>• <strong>BioTrace valida y calcula:</strong> deshabilita lotes agotados, alerta si queda ≤ 20% de stock, calcula totales y desviación de masa y bloquea el guardado si el peso supera el saldo disponible (no bloquea lotes en Cuarentena o Rechazado).',
+          side: 'left',
+          align: 'start',
+          popoverClass: 'tour-popover-consumo'
+        }
+      },
+      {
+        element: () => document.querySelector('[data-tour="consumo-btn-cancelar"]') as Element,
+        popover: {
+          title: 'Cancelar Registro',
+          description: 'Si no quieres continuar o no te corresponde hacer este registro, haz clic en Cancelar. Descarta lo escrito sin pedir confirmación y te devuelve al historial de consumos.'
+        }
+      },
+      {
+        element: () => document.querySelector('[data-tour="consumo-btn-guardar"]') as Element,
+        popover: {
+          title: 'Guardar Consumo & Descontar Lotes',
+          description: 'Se habilita cuando hay al menos un insumo sin errores de disponibilidad. Al guardar, registra las pesadas, descuenta el saldo de cada lote en bodega y te redirige a Inventario.'
+        }
+      }
+    ];
+
+    this.lanzarTour(allSteps);
+  }
+
+  /**
+   * Recorrido contextual para Inventario y Stock de Materias Primas.
+   * Ruta: /trazabilidad/estaciones/materia-prima/inventario
+   */
+  async iniciarGuiaInventario(): Promise<void> {
+    await this.esperarElemento('[data-tour="inventario-header-actions"]', 2000);
+
+    const allSteps: DriveStep[] = [
+      {
+        element: () => document.querySelector('[data-tour="inventario-header-actions"]') as Element,
+        popover: {
+          title: 'Acciones Rápidas de Inventario',
+          description: '<strong>Exportar CSV</strong> descarga al instante todo el inventario; <strong>Nuevo Ingreso</strong> y <strong>Registrar Consumo</strong> abren esos formularios.',
+          side: 'bottom',
+          align: 'end',
+          popoverClass: 'tour-popover-inventario'
+        }
+      },
+      {
+        element: () => document.querySelector('[data-tour="inventario-kpis"]') as Element,
+        popover: {
+          title: 'Resumen General de Inventario',
+          description: 'Esta sección resume en tiempo real el estado general de la bodega: stock disponible, total ingresado, total consumido en reactores, lotes en nivel crítico (≤ 20%) y lotes agotados.',
+          side: 'bottom',
+          align: 'end',
+          popoverClass: 'tour-popover-inventario-resumen'
+        }
+      },
+      {
+        element: () => document.querySelector('[data-tour="inventario-search"]') as Element,
+        popover: {
+          title: 'Búsqueda en Tiempo Real',
+          description: 'Escribe aquí para filtrar la tabla al instante por lote interno, nombre de la materia prima, proveedor, lote del fabricante o código de insumo.',
+          side: 'bottom',
+          align: 'start',
+          popoverClass: 'tour-popover-inventario'
+        }
+      },
+      {
+        element: () => document.querySelector('[data-tour="inventario-filtros"]') as Element,
+        popover: {
+          title: 'Filtros por Nivel de Stock',
+          description: 'Usa estos botones para ver todos los lotes o enfocarte únicamente en los de stock óptimo (mayor a 20%), críticos (≤ 20%) o agotados sin existencias.',
+          side: 'bottom',
+          align: 'start',
+          popoverClass: 'tour-popover-inventario'
+        }
+      },
+      {
+        element: () => document.querySelector('[data-tour="inventario-tabla-header"]') as Element,
+        popover: {
+          title: 'Columnas y Porcentaje Restante',
+          description: 'Consulta por cada lote la cantidad ingresada, lo consumido en reactores, el saldo disponible actual, la barra visual de porcentaje restante y su estado de stock.'
+        }
+      },
+      {
+        element: () => document.querySelector('[data-tour="inventario-tabla-acciones"]') as Element,
+        popover: {
+          title: 'Acciones por Lote',
+          description: 'En cada fila con registros cuentas con dos acciones:<br>• <strong>Ver Kardex (ojo):</strong> abre el historial detallado de consumos en planta del lote, con acceso directo para dosificarlo si aún tiene saldo.<br>• <strong>Ajustar lote (lápiz):</strong> permite corregir la cantidad inicial, el estado de calidad u otros datos del lote sin salir de esta pantalla.'
+        }
+      }
+    ];
+
+    this.lanzarTour(allSteps);
+  }
+
+  /**
+   * Helper compartido para filtrar pasos presentes en el DOM y ejecutar el recorrido de driver.js.
+   */
+  private lanzarTour(allSteps: DriveStep[]): void {
     const activeSteps: DriveStep[] = allSteps.filter(step => {
       if (typeof step.element === 'function') {
         return !!(step.element as () => Element | null)();

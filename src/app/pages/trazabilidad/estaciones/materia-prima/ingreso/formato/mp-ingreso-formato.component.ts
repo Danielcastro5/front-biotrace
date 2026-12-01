@@ -70,7 +70,7 @@ import { TraceabilityDataService, IngresoMpRecord } from '../../../../../../core
                           <form  (ngSubmit)="guardarIngresoMP()" class="form-flow">
             
             <!-- Card 1: Identificación y Homologación -->
-            <div class="lap-card">
+            <div class="lap-card" data-tour="ingreso-form-identificacion">
               <div class="lap-card__header">
                 <div class="lap-card__title-wrap">
                   <div class="lap-card__icon-box">1</div>
@@ -143,7 +143,7 @@ import { TraceabilityDataService, IngresoMpRecord } from '../../../../../../core
             </div>
 
             <!-- Card 2: Control de Lote, Cantidad & Fechas -->
-            <div class="lap-card">
+            <div class="lap-card" data-tour="ingreso-form-lote-cantidad">
               <div class="lap-card__header">
                 <div class="lap-card__title-wrap">
                   <div class="lap-card__icon-box">2</div>
@@ -255,7 +255,7 @@ import { TraceabilityDataService, IngresoMpRecord } from '../../../../../../core
             </div>
 
             <!-- Card 3: Criterios de Calidad GMP & Certificado COA -->
-            <div class="lap-card">
+            <div class="lap-card" data-tour="ingreso-form-calidad">
               <div class="lap-card__header">
                 <div class="lap-card__title-wrap">
                   <div class="lap-card__icon-box">3</div>
@@ -357,7 +357,7 @@ import { TraceabilityDataService, IngresoMpRecord } from '../../../../../../core
             </div>
 
             <!-- Card 4: Despeje de Área & Responsable -->
-            <div class="lap-card">
+            <div class="lap-card" data-tour="ingreso-form-despeje">
               <div class="lap-card__header">
                 <div class="lap-card__title-wrap">
                   <div class="lap-card__icon-box">4</div>
@@ -416,7 +416,7 @@ import { TraceabilityDataService, IngresoMpRecord } from '../../../../../../core
 
             <!-- Acciones de Pie de Formulario -->
             <div class="form-actions-bar">
-              <button [disabled]="readOnly()" type="submit" class="btn btn-primary btn-lg">
+              <button [disabled]="readOnly()" type="submit" class="btn btn-primary btn-lg" data-tour="ingreso-btn-guardar">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
                   <polyline points="17 21 17 13 7 13 7 21"></polyline>
@@ -425,11 +425,11 @@ import { TraceabilityDataService, IngresoMpRecord } from '../../../../../../core
                 <span>Guardar y Registrar Entrada GMP</span>
               </button>
 
-              <button type="button" (click)="resetFormMp()" class="btn btn-secondary">
+              <button type="button" (click)="resetFormMp()" class="btn btn-secondary" data-tour="ingreso-btn-limpiar">
                 <span>Limpiar Formulario</span>
               </button>
 
-              <button type="button" routerLink="/trazabilidad/estaciones/materia-prima/ingreso/registros" class="btn btn-text">
+              <button type="button" routerLink="/trazabilidad/estaciones/materia-prima/ingreso/registros" class="btn btn-text" data-tour="ingreso-btn-registros">
                 <span>Ir a Ver Registros</span>
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <polyline points="9 18 15 12 9 6"></polyline>

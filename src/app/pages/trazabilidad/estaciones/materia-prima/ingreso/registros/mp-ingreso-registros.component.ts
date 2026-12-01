@@ -11,7 +11,7 @@ import { TraceabilityDataService, IngresoMpRecord } from '../../../../../../core
   template: `
     <div class="page-container">
       <!-- HEADER OFICIAL -->
-      <header class="station-header">
+      <header class="station-header" data-tour="ingreso-registros-header">
         <div class="station-header-main">
           <div class="station-badge-icon">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -42,7 +42,7 @@ import { TraceabilityDataService, IngresoMpRecord } from '../../../../../../core
       <!-- BARRA DE FILTROS -->
       <div class="filter-card">
         <div class="filter-grid">
-          <div class="search-input-wrap">
+          <div class="search-input-wrap" data-tour="ingreso-search">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <circle cx="11" cy="11" r="8"></circle>
               <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
@@ -55,7 +55,7 @@ import { TraceabilityDataService, IngresoMpRecord } from '../../../../../../core
             />
           </div>
 
-          <div class="filter-group-right">
+          <div class="filter-group-right" data-tour="ingreso-filtros">
             <select class="filter-select" [(ngModel)]="filtroEstado">
               <option value="TODOS">Todos los estados</option>
               <option value="Aprobado">Aprobado</option>
@@ -81,7 +81,7 @@ import { TraceabilityDataService, IngresoMpRecord } from '../../../../../../core
       <div class="table-card">
         <div class="table-responsive">
           <table class="data-table">
-            <thead>
+            <thead data-tour="ingreso-tabla-header">
               <tr>
                 <th>Lote Interno</th>
                 <th>Materia Prima / Insumo</th>
@@ -91,7 +91,7 @@ import { TraceabilityDataService, IngresoMpRecord } from '../../../../../../core
                 <th>F. Recepción</th>
                 <th>F. Vence</th>
                 <th>Estado Calidad</th>
-                <th style="text-align: right;">Acciones</th>
+                <th style="text-align: right;" data-tour="ingreso-tabla-acciones">Acciones</th>
               </tr>
             </thead>
             <tbody>
