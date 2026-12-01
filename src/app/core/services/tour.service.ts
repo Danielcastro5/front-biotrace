@@ -29,6 +29,13 @@ export class TourService {
       case '/trazabilidad/comercial/clientes/formato':
         await this.iniciarGuiaClientesFormato();
         break;
+      case '/trazabilidad/comercial/productos':
+      case '/trazabilidad/comercial/productos/registros':
+        await this.iniciarGuiaProductosRegistros();
+        break;
+      case '/trazabilidad/comercial/productos/formato':
+        await this.iniciarGuiaProductosFormato();
+        break;
       default:
         this.mostrarAvisoGuiaNoDisponible();
         break;
@@ -299,6 +306,140 @@ export class TourService {
         popover: {
           title: 'Guardar Cliente',
           description: 'Haz clic aquí una vez completados los campos obligatorios. Al guardar, BioTrace genera el código del cliente (CLI-2026-XXX), lo deja Activo para pedidos y te lleva al directorio.'
+        }
+      }
+    ];
+
+    const activeSteps: DriveStep[] = allSteps.filter(step => {
+      if (typeof step.element === 'function') {
+        return !!(step.element as () => Element | null)();
+      }
+      if (typeof step.element === 'string') {
+        return !!document.querySelector(step.element);
+      }
+      return true;
+    });
+
+    if (activeSteps.length === 0) {
+      return;
+    }
+
+    const driverObj = driver({
+      nextBtnText: 'Siguiente',
+      prevBtnText: 'Anterior',
+      doneBtnText: 'Finalizar',
+      showProgress: true,
+      allowClose: true,
+      steps: activeSteps
+    });
+
+    driverObj.drive();
+  }
+
+  /**
+   * Recorrido contextual para Catálogo de Productos (Registros).
+   * Ruta: /trazabilidad/comercial/productos/registros
+   */
+  async iniciarGuiaProductosRegistros(): Promise<void> {
+    await this.esperarElemento('[data-tour="productos-registros-header"]', 2000);
+
+    const allSteps: DriveStep[] = [
+      {
+        element: () => document.querySelector('[data-tour="productos-registros-header"]') as Element,
+        popover: {
+          title: 'Catálogo de Productos',
+          description: 'En esta pantalla puedes consultar las fórmulas galénicas autorizadas, buscar, editar o eliminar productos y abrir el formulario para registrar una nueva formulación.'
+        }
+      },
+      {
+        element: () => document.querySelector('[data-tour="productos-search"]') as Element,
+        popover: {
+          title: 'Búsqueda en Tiempo Real',
+          description: 'Escribe aquí para buscar por nombre comercial, código galénico o registro Invima; los resultados se filtran automáticamente mientras escribes.'
+        }
+      },
+      {
+        element: () => document.querySelector('[data-tour="productos-filtro-linea"]') as Element,
+        popover: {
+          title: 'Filtro por Línea Cosmética',
+          description: 'Selecciona una línea en el menú desplegable para acotar el catálogo. Si hay un filtro activo o texto en la búsqueda, usa el botón "Limpiar" para restablecer la vista.'
+        }
+      },
+      {
+        element: () => document.querySelector('[data-tour="productos-tabla-header"]') as Element,
+        popover: {
+          title: 'Columnas del Catálogo',
+          description: 'Consulta la información galénica de cada producto: código galénico, nombre comercial, línea o marca, presentación, registro Invima, tamaño del lote estándar (en Kg), cantidad de materias primas asociadas y estado.'
+        }
+      },
+      {
+        element: () => document.querySelector('[data-tour="productos-tabla-acciones"]') as Element,
+        popover: {
+          title: 'Acciones Disponibles',
+          description: 'Cada producto cuenta con tres acciones rápidas en su fila:<br>• <strong>Ver fórmula (ojo):</strong> abre un modal con el desglose porcentual completo y dosificación en Kg de cada materia prima.<br>• <strong>Editar (lápiz):</strong> modifica las especificaciones y la formulación sin salir de esta pantalla.<br>• <strong>Eliminar (papelera):</strong> da de baja el producto del catálogo previa confirmación.'
+        }
+      }
+    ];
+
+    const activeSteps: DriveStep[] = allSteps.filter(step => {
+      if (typeof step.element === 'function') {
+        return !!(step.element as () => Element | null)();
+      }
+      if (typeof step.element === 'string') {
+        return !!document.querySelector(step.element);
+      }
+      return true;
+    });
+
+    if (activeSteps.length === 0) {
+      return;
+    }
+
+    const driverObj = driver({
+      nextBtnText: 'Siguiente',
+      prevBtnText: 'Anterior',
+      doneBtnText: 'Finalizar',
+      showProgress: true,
+      allowClose: true,
+      steps: activeSteps
+    });
+
+    driverObj.drive();
+  }
+
+  /**
+   * Recorrido contextual para Fórmulas Magistrales y Productos (Formato).
+   * Ruta: /trazabilidad/comercial/productos/formato
+   */
+  async iniciarGuiaProductosFormato(): Promise<void> {
+    await this.esperarElemento('[data-tour="productos-form-specs"]', 2000);
+
+    const allSteps: DriveStep[] = [
+      {
+        element: () => document.querySelector('[data-tour="productos-form-specs"]') as Element,
+        popover: {
+          title: 'Especificaciones del Producto Galénico',
+          description: 'Diligencia la información técnica requerida antes de guardar. Todos los campos de esta sección son obligatorios:<br><br>• <strong>Obligatorios (*):</strong> Nombre Comercial, Código Único Galénico, Línea / Marca, Presentación Comercial, Notificación Sanitaria Invima y Tamaño del Lote Estándar (Kg).<br>• <strong>Sugerencias iniciales:</strong> BioTrace pre-sugiere un código galénico (PRD-XXX), la línea y un formato Invima, pero puedes modificarlos según tu formulación.',
+          side: 'left',
+          align: 'start',
+          popoverClass: 'tour-popover-productos'
+        }
+      },
+      {
+        element: () => document.querySelector('[data-tour="productos-form-formula"]') as Element,
+        popover: {
+          title: 'Fórmula Galénica Estándar & Balance',
+          description: 'Define la composición de la formulación:<br><br>• Haz clic en <strong>+ Agregar Materia Prima</strong> para añadir insumos, selecciona su lote sugerido en bodega e ingresa su porcentaje en la fórmula.<br>• <strong>Dosificación automática:</strong> BioTrace calcula automáticamente la cantidad requerida en Kg para cada insumo en base al tamaño del lote estándar.<br>• <strong>Control de balance:</strong> La barra inferior muestra la suma de porcentajes con un aviso visual en verde (<em>100% Completo</em>) o rojo (<em>Desbalance</em>) para advertir discrepancias sin bloquear el guardado.',
+          side: 'left',
+          align: 'start',
+          popoverClass: 'tour-popover-productos'
+        }
+      },
+      {
+        element: () => document.querySelector('[data-tour="producto-btn-guardar"]') as Element,
+        popover: {
+          title: 'Guardar Producto & Fórmula',
+          description: 'Haz clic aquí una vez completadas las especificaciones y la fórmula (se requiere al menos una materia prima). Al guardar, el producto queda registrado con estado Activo en el catálogo, listo para asociarse a órdenes de pedido y reactores, y el sistema te redirige a la lista de registros.'
         }
       }
     ];

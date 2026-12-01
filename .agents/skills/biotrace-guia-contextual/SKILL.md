@@ -36,8 +36,8 @@ El mapa de módulos describe el comportamiento ESPERADO, no confirmado.
   - *Usuario:* en `formato` diligencia todos los campos obligatorios (*) (Razón Social, NIT, Persona de Contacto, Correo Electrónico, Teléfono/PBX, Ciudad/Departamento y Dirección de Despacho) y selecciona o conserva la categoría preseleccionada (*Cliente Magistral VIP*); en `registros` consulta el directorio, busca en tiempo real, filtra por ciudad o ejecuta acciones de ver detalle, editar o eliminar.
   - *Sistema:* al guardar en `formato`, genera el código único (`CLI-2026-XXX`), asigna estado inicial **Activo**, habilita la cuenta para pedidos y redirige al directorio; en `registros`, filtra instantáneamente en memoria mientras el usuario escribe. (Nota: `formato` es exclusivo para alta; la edición se realiza mediante modal en `registros`).
 - **Productos:** `/trazabilidad/comercial/productos/registros` y `/trazabilidad/comercial/productos/formato`
-  - *Usuario:* define nombre comercial/galénico, presentación, fórmula base/especificaciones y precio; consulta o filtra el catálogo.
-  - *Sistema:* asigna código interno, estructura la ficha técnica y deja el producto disponible para pedidos y fabricación.
+  - *Usuario:* en `formato` define especificaciones técnicas (nombre, presentación, tamaño de lote base en Kg, línea y registro Invima; el código galénico viene pre-sugerido como `PRD-XXX` y es editable) y compone la fórmula agregando materias primas con su porcentaje; en `registros` consulta el catálogo, busca en tiempo real, filtra por línea o ejecuta acciones de ver ficha técnica, editar o eliminar.
+  - *Sistema:* en `formato` calcula automáticamente la dosificación en Kg por lote en tiempo real según el porcentaje, emite advertencia visual del balance de masa al 100% (sin bloquear el guardado), asigna estado inicial **Activo**, habilita el producto para órdenes de pedido y reactores, y redirige al catálogo; en `registros` filtra instantáneamente en memoria al escribir. (Nota: `formato` es exclusivo para alta; la edición se realiza mediante modal en `registros`).
 - **Órdenes de Pedido:** `/trazabilidad/comercial/pedidos/registros` y `/trazabilidad/comercial/pedidos/formato`
   - *Usuario:* selecciona cliente homologado, agrega productos, cantidades y fecha de entrega; filtra estados de despacho.
   - *Sistema:* genera el consecutivo, calcula subtotales y totales, y vincula la demanda con producción y salida.
@@ -82,7 +82,7 @@ El mapa de módulos describe el comportamiento ESPERADO, no confirmado.
 ## Checklist de Implementación
 - [x] Panel Principal (`/trazabilidad/inicio`)
 - [x] Clientes (`registros` y `formato`)
-- [ ] Productos (`registros` y `formato`)
+- [x] Productos (`registros` y `formato`)
 - [ ] Órdenes de Pedido (`registros` y `formato`)
 - [ ] Ingreso de Materia Prima (`registros` y `formato`)
 - [ ] Consumo de Materia Prima (`registros` y `formato`)

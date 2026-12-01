@@ -53,7 +53,7 @@ import { TraceabilityDataService, ProductoRecord, FormulaItem } from '../../../.
 
       <form (ngSubmit)="guardarProducto()" class="form-flow">
         <!-- 1. ESPECIFICACIONES DEL PRODUCTO -->
-        <div class="form-card-box">
+        <div class="form-card-box" data-tour="productos-form-specs">
           <div class="form-card-box__header">
             <div class="form-card-box__num">1</div>
             <div>
@@ -142,7 +142,7 @@ import { TraceabilityDataService, ProductoRecord, FormulaItem } from '../../../.
         </div>
 
         <!-- 2. FÓRMULA MAGISTRAL DINÁMICA -->
-        <div class="form-card-box table-card-box">
+        <div class="form-card-box table-card-box" data-tour="productos-form-formula">
           <div class="table-card-box__header">
             <div>
               <div style="display: flex; align-items: center; gap: 8px;">
@@ -274,7 +274,7 @@ import { TraceabilityDataService, ProductoRecord, FormulaItem } from '../../../.
         <!-- ACCIONES FINALES -->
         <div class="form-action-bar">
           <a routerLink="/trazabilidad/comercial/productos/registros" class="btn btn-secondary">Cancelar</a>
-          <button type="submit" class="btn btn-primary" [disabled]="isSaving() || formula.length === 0">
+          <button type="submit" class="btn btn-primary" [disabled]="isSaving() || formula.length === 0" data-tour="producto-btn-guardar">
             <svg *ngIf="!isSaving()" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
               <polyline points="17 21 17 13 7 13 7 21"></polyline>
