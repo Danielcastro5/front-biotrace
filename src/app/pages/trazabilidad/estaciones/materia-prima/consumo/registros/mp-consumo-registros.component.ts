@@ -11,7 +11,7 @@ import { TraceabilityDataService, ConsumoMpRecord } from '../../../../../../core
   template: `
     <div class="page-container">
       <!-- HEADER OFICIAL -->
-      <header class="station-header">
+      <header class="station-header" data-tour="consumo-registros-header">
         <div class="station-header-main">
           <div class="station-badge-icon station-badge-icon--blue">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -41,7 +41,7 @@ import { TraceabilityDataService, ConsumoMpRecord } from '../../../../../../core
       <!-- BARRA DE FILTROS -->
       <div class="filter-card">
         <div class="filter-grid">
-          <div class="search-input-wrap">
+          <div class="search-input-wrap" data-tour="consumo-search">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <circle cx="11" cy="11" r="8"></circle>
               <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
@@ -54,7 +54,7 @@ import { TraceabilityDataService, ConsumoMpRecord } from '../../../../../../core
             />
           </div>
 
-          <div class="filter-group-right">
+          <div class="filter-group-right" data-tour="consumo-filtros">
             <select class="filter-select" [(ngModel)]="filtroReactor">
               <option value="TODOS">Todos los reactores</option>
               <option value="Reactor R-101">Reactor R-101</option>
@@ -80,7 +80,7 @@ import { TraceabilityDataService, ConsumoMpRecord } from '../../../../../../core
       <div class="table-card">
         <div class="table-responsive">
           <table class="data-table">
-            <thead>
+            <thead data-tour="consumo-tabla-header">
               <tr>
                 <th>Código Consumo</th>
                 <th>Pedido Vinculado</th>
@@ -91,7 +91,7 @@ import { TraceabilityDataService, ConsumoMpRecord } from '../../../../../../core
                 <th>Insumos Dosificados</th>
                 <th>Operador</th>
                 <th>Estado</th>
-                <th style="text-align: right;">Acciones</th>
+                <th style="text-align: right;" data-tour="consumo-tabla-acciones">Acciones</th>
               </tr>
             </thead>
             <tbody>
