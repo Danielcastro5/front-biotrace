@@ -279,14 +279,18 @@ a {
 
 .driver-popover.tour-popover-ingreso,
 .driver-popover.tour-popover-consumo,
-.driver-popover.tour-popover-inventario {
+.driver-popover.tour-popover-inventario,
+.driver-popover.tour-popover-fabricacion,
+.driver-popover.tour-popover-calidad {
   max-width: 280px;
 }
 
 @media (max-width: 768px) {
   .driver-popover.tour-popover-ingreso,
   .driver-popover.tour-popover-consumo,
-  .driver-popover.tour-popover-inventario {
+  .driver-popover.tour-popover-inventario,
+  .driver-popover.tour-popover-fabricacion,
+  .driver-popover.tour-popover-calidad {
     max-width: 90vw;
   }
 }
@@ -312,5 +316,37 @@ a {
 @media (max-width: 768px) {
   .driver-popover.tour-popover-inventario-resumen {
     max-width: 92vw;
+  }
+}
+
+.driver-popover.tour-popover-fabricacion-acciones,
+.driver-popover.tour-popover-calidad-acciones {
+  max-width: 360px;
+}
+
+@media (max-width: 768px) {
+  .driver-popover.tour-popover-fabricacion-acciones,
+  .driver-popover.tour-popover-calidad-acciones {
+    max-width: 90vw;
+  }
+}
+
+.driver-popover.tour-popover-trazabilidad {
+  max-width: 340px;
+}
+
+@media (max-width: 768px) {
+  .driver-popover.tour-popover-trazabilidad {
+    max-width: 90vw;
+  }
+}
+
+.driver-popover.tour-popover-trazabilidad-lateral {
+  max-width: 280px;
+}
+
+@media (max-width: 768px) {
+  .driver-popover.tour-popover-trazabilidad-lateral {
+    max-width: 90vw;
   }
 }

@@ -67,7 +67,7 @@ interface ParametroCalidad {
         
         <!-- SECCIÓN 1: DATOS DE LA MUESTRA -->
         <div class="card form-card">
-          <div class="card-header">
+          <div class="card-header" data-tour="calidad-form-lote">
             <div class="card-header-icon icon--cyan">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <circle cx="12" cy="12" r="10"></circle>
@@ -132,7 +132,7 @@ interface ParametroCalidad {
 
         <!-- SECCIÓN 2: ENSAYOS FÍSICO-QUÍMICOS -->
         <div class="card form-card">
-          <div class="card-header">
+          <div class="card-header" data-tour="calidad-form-ensayos">
             <div class="card-header-icon icon--emerald">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
@@ -226,7 +226,7 @@ interface ParametroCalidad {
 
         <!-- SECCIÓN 3: DICTAMEN DE LIBERACIÓN -->
         <div class="card form-card">
-          <div class="card-header">
+          <div class="card-header" data-tour="calidad-form-dictamen">
             <div class="card-header-icon icon--purple">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <polyline points="20 6 9 17 4 12"></polyline>
@@ -268,17 +268,19 @@ interface ParametroCalidad {
 
         <!-- BOTONES -->
         <div class="form-submit-bar">
-          <a routerLink="/trazabilidad/estaciones/control-calidad/registros" class="btn btn-secondary">
-            Cancelar
-          </a>
-          <button type="submit" class="btn btn-primary" [disabled]="isSaving()">
-            <svg *ngIf="!isSaving()" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
-              <polyline points="17 21 17 13 7 13 7 21"></polyline>
-              <polyline points="7 3 7 8 15 8"></polyline>
-            </svg>
-            <span>{{ isSaving() ? 'Guardando dictamen...' : 'Guardar Análisis & Liberar' }}</span>
-          </button>
+          <div class="form-submit-actions" data-tour="calidad-form-acciones">
+            <a routerLink="/trazabilidad/estaciones/control-calidad/registros" class="btn btn-secondary">
+              Cancelar
+            </a>
+            <button type="submit" class="btn btn-primary" [disabled]="isSaving()">
+              <svg *ngIf="!isSaving()" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+                <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                <polyline points="7 3 7 8 15 8"></polyline>
+              </svg>
+              <span>{{ isSaving() ? 'Guardando dictamen...' : 'Guardar Análisis & Liberar' }}</span>
+            </button>
+          </div>
         </div>
       </form>
     </div>
@@ -449,6 +451,12 @@ interface ParametroCalidad {
       justify-content: flex-end;
       gap: 1rem;
       padding-top: 0.5rem;
+    }
+    .form-submit-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 1rem;
     }
     .alert-box {
       display: flex;

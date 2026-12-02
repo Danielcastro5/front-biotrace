@@ -60,6 +60,28 @@ export class TourService {
       case '/trazabilidad/estaciones/materia-prima/inventario':
         await this.iniciarGuiaInventario();
         break;
+      case '/trazabilidad/estaciones/fabricacion':
+      case '/trazabilidad/estaciones/fabricacion/lotes':
+      case '/trazabilidad/estaciones/fabricacion/registros':
+        await this.iniciarGuiaFabricacionRegistros();
+        break;
+      case '/trazabilidad/estaciones/fabricacion/ordenes':
+      case '/trazabilidad/estaciones/fabricacion/formato':
+        await this.iniciarGuiaFabricacionFormato();
+        break;
+      case '/trazabilidad/estaciones/control-calidad':
+      case '/trazabilidad/estaciones/control-calidad/liberacion':
+      case '/trazabilidad/estaciones/control-calidad/registros':
+        await this.iniciarGuiaCalidadRegistros();
+        break;
+      case '/trazabilidad/estaciones/control-calidad/formato':
+        await this.iniciarGuiaCalidadFormato();
+        break;
+      case '/trazabilidad/estaciones/trazabilidad-360':
+      case '/trazabilidad/estaciones/trazabilidad-360/backward':
+      case '/trazabilidad/estaciones/trazabilidad-360/forward':
+        await this.iniciarGuiaTrazabilidad360();
+        break;
       default:
         this.mostrarAvisoGuiaNoDisponible();
         break;
@@ -919,6 +941,281 @@ export class TourService {
         popover: {
           title: 'Acciones por Lote',
           description: 'En cada fila con registros cuentas con dos acciones:<br>• <strong>Ver Kardex (ojo):</strong> abre el historial detallado de consumos en planta del lote, con acceso directo para dosificarlo si aún tiene saldo.<br>• <strong>Ajustar lote (lápiz):</strong> permite corregir la cantidad inicial, el estado de calidad u otros datos del lote sin salir de esta pantalla.'
+        }
+      }
+    ];
+
+    this.lanzarTour(allSteps);
+  }
+
+  /**
+   * Recorrido contextual para Fabricación (Registros).
+   * Ruta: /trazabilidad/estaciones/fabricacion/registros
+   */
+  async iniciarGuiaFabricacionRegistros(): Promise<void> {
+    await this.esperarElemento('[data-tour="fabricacion-btn-nuevo"]', 2000);
+
+    const allSteps: DriveStep[] = [
+      {
+        element: () => document.querySelector('[data-tour="fabricacion-btn-nuevo"]') as Element,
+        popover: {
+          title: 'Nuevo Registro de Fabricación',
+          description: 'Haz clic aquí para abrir el formulario de manufactura, completar el despeje de línea y registrar un nuevo lote procesado en planta.',
+          side: 'bottom',
+          align: 'end',
+          popoverClass: 'tour-popover-fabricacion'
+        }
+      },
+      {
+        element: () => document.querySelector('[data-tour="fabricacion-filtros"]') as Element,
+        popover: {
+          title: 'Búsqueda y Filtros',
+          description: 'Busca al instante por lote, pedido, producto u operador, o filtra por reactor y fecha de fabricación. Cuando escribes o activas algún filtro, aparece el botón "Limpiar" para restablecer la vista.',
+          side: 'bottom',
+          align: 'start',
+          popoverClass: 'tour-popover-fabricacion'
+        }
+      },
+      {
+        element: () => document.querySelector('[data-tour="fabricacion-tabla-header"]') as Element,
+        popover: {
+          title: 'Tabla de Lotes Fabricados',
+          description: 'Consulta aquí cada orden procesada: lote fabricado, pedido vinculado, producto y marca, reactor, tamaño del lote, resultado de despeje, cantidad de fases, operador y estado.',
+          side: 'bottom',
+          align: 'start',
+          popoverClass: 'tour-popover-fabricacion'
+        }
+      },
+      {
+        element: () => document.querySelector('[data-tour="fabricacion-tabla-acciones"]') as Element,
+        popover: {
+          title: 'Acciones por Registro',
+          description: 'En cada fila cuentas con tres opciones:<br>• <strong>Ver fases completas (ojo):</strong> abre la ficha con el despeje, las etapas de mezcla y las firmas técnicas.<br>• <strong>Editar registro (lápiz):</strong> modifica el lote y sus fases directamente aquí.<br>• <strong>Eliminar registro (papelera):</strong> pide confirmación irreversible antes de borrar la orden.',
+          side: 'bottom',
+          align: 'end',
+          popoverClass: 'tour-popover-fabricacion'
+        }
+      }
+    ];
+
+    this.lanzarTour(allSteps);
+  }
+
+  /**
+   * Recorrido contextual para Fabricación (Formato).
+   * Ruta: /trazabilidad/estaciones/fabricacion/formato
+   */
+  async iniciarGuiaFabricacionFormato(): Promise<void> {
+    await this.esperarElemento('[data-tour="fabricacion-form-despeje"]', 2000);
+
+    const allSteps: DriveStep[] = [
+      {
+        element: () => document.querySelector('[data-tour="fabricacion-form-despeje"]') as Element,
+        popover: {
+          title: 'Verificación de Despeje de Línea (BPM / GMP)',
+          description: '• <strong>Verifica:</strong> confirma con <em>Conforme (Sí)</em> o <em>No</em> las 7 condiciones sanitarias y operativas previas al encendido del reactor.<br>• <strong>BioTrace registra:</strong> evalúa si todas quedaron conformes y guarda la verificación junto con el lote.',
+          side: 'left',
+          align: 'start',
+          popoverClass: 'tour-popover-fabricacion'
+        }
+      },
+      {
+        element: () => document.querySelector('[data-tour="fabricacion-form-lote"]') as Element,
+        popover: {
+          title: 'Identificación del Lote & Orden de Producción',
+          description: '• <strong>Diligencia (*):</strong> vincula opcionalmente una <strong>Orden de Pedido Comercial</strong> e ingresa o ajusta lote, producto, marca, <strong>Reactor / Marmita</strong>, tamaño y fecha.<br>• <strong>BioTrace completa:</strong> al elegir un pedido, carga automáticamente el número de lote, el nombre del producto y el tamaño del lote.',
+          side: 'left',
+          align: 'start',
+          popoverClass: 'tour-popover-fabricacion'
+        }
+      },
+      {
+        element: () => document.querySelector('[data-tour="fabricacion-form-fases"]') as Element,
+        popover: {
+          title: 'Fases y Procedimiento de Mezcla',
+          description: '• <strong>Diligencia (*):</strong> describe el procedimiento obligatorio de cada etapa, registra agitación, tiempo, temperatura y responsable, y añade etapas con <strong>+ Agregar Paso</strong>.<br>• <strong>BioTrace organiza:</strong> numera cada fase en orden secuencial, incluso cuando eliminas pasos intermedios.',
+          side: 'left',
+          align: 'start',
+          popoverClass: 'tour-popover-fabricacion'
+        }
+      },
+      {
+        element: () => document.querySelector('[data-tour="fabricacion-form-aprobacion"]') as Element,
+        popover: {
+          title: 'Aprobación y Observaciones Técnicas',
+          description: '• <strong>Diligencia (*):</strong> ingresa el <strong>Operador Responsable</strong> y el <strong>Supervisor de Planta</strong>, y añade observaciones técnicas si el proceso lo requiere.<br>• <strong>BioTrace registra:</strong> asocia ambas firmas de cierre y las notas al historial del lote fabricado.',
+          side: 'left',
+          align: 'start',
+          popoverClass: 'tour-popover-fabricacion'
+        }
+      },
+      {
+        element: () => document.querySelector('[data-tour="fabricacion-form-acciones"]') as Element,
+        popover: {
+          title: 'Cancelar o Guardar Registro',
+          description: '• <strong>Cancelar:</strong> descarta lo escrito sin pedir confirmación y vuelve al listado de fabricación.<br>• <strong>Guardar Registro de Fabricación:</strong> registra el lote con sus fases y te redirige al listado de registros.',
+          side: 'top',
+          align: 'end',
+          popoverClass: 'tour-popover-fabricacion-acciones'
+        }
+      }
+    ];
+
+    this.lanzarTour(allSteps);
+  }
+
+  /**
+   * Recorrido contextual para Control de Calidad (Registros & COA).
+   * Ruta: /trazabilidad/estaciones/control-calidad/registros
+   */
+  async iniciarGuiaCalidadRegistros(): Promise<void> {
+    await this.esperarElemento('[data-tour="calidad-btn-nuevo"]', 2000);
+
+    const allSteps: DriveStep[] = [
+      {
+        element: () => document.querySelector('[data-tour="calidad-btn-nuevo"]') as Element,
+        popover: {
+          title: 'Nuevo Análisis de Calidad',
+          description: 'Haz clic aquí para abrir el formulario de laboratorio, registrar los ensayos físico-químicos y emitir un dictamen con su certificado COA.',
+          side: 'bottom',
+          align: 'end',
+          popoverClass: 'tour-popover-calidad'
+        }
+      },
+      {
+        element: () => document.querySelector('[data-tour="calidad-filtros"]') as Element,
+        popover: {
+          title: 'Búsqueda y Filtros',
+          description: 'Busca al instante por lote, certificado COA, pedido, producto o analista, o filtra por dictamen y fecha de análisis. Cuando escribes o activas algún filtro, aparece el botón "Limpiar" para restablecer la vista.',
+          side: 'bottom',
+          align: 'start',
+          popoverClass: 'tour-popover-calidad'
+        }
+      },
+      {
+        element: () => document.querySelector('[data-tour="calidad-tabla-header"]') as Element,
+        popover: {
+          title: 'Tabla de Registros y Certificados COA',
+          description: 'Consulta aquí cada análisis registrado: lote, certificado COA, pedido vinculado, producto y marca, fecha de análisis, ensayos, analista y dictamen oficial.',
+          side: 'bottom',
+          align: 'start',
+          popoverClass: 'tour-popover-calidad'
+        }
+      },
+      {
+        element: () => document.querySelector('[data-tour="calidad-tabla-acciones"]') as Element,
+        popover: {
+          title: 'Acciones por Registro',
+          description: 'En cada fila cuentas con tres opciones:<br>• <strong>Ver Certificado COA (documento):</strong> abre el certificado con metadatos, resultados de ensayos y dictamen.<br>• <strong>Editar registro (lápiz):</strong> modifica el lote, el dictamen y los parámetros directamente aquí.<br>• <strong>Eliminar registro (papelera):</strong> pide confirmación irreversible antes de borrar el análisis.',
+          side: 'bottom',
+          align: 'end',
+          popoverClass: 'tour-popover-calidad'
+        }
+      }
+    ];
+
+    this.lanzarTour(allSteps);
+  }
+
+  /**
+   * Recorrido contextual para Control de Calidad (Formato).
+   * Ruta: /trazabilidad/estaciones/control-calidad/formato
+   */
+  async iniciarGuiaCalidadFormato(): Promise<void> {
+    await this.esperarElemento('[data-tour="calidad-form-lote"]', 2000);
+
+    const allSteps: DriveStep[] = [
+      {
+        element: () => document.querySelector('[data-tour="calidad-form-lote"]') as Element,
+        popover: {
+          title: 'Información del Lote & Muestra',
+          description: '• <strong>Diligencia (*):</strong> vincula opcionalmente un lote en producción o completa lote, producto, marca, tipo de muestra, fecha y analista.<br>• <strong>BioTrace completa:</strong> si vinculas una fabricación autocompleta lote, producto y marca; si vinculas un pedido comercial completa lote y producto, sin cambiar la marca.',
+          side: 'left',
+          align: 'start',
+          popoverClass: 'tour-popover-calidad'
+        }
+      },
+      {
+        element: () => document.querySelector('[data-tour="calidad-form-ensayos"]') as Element,
+        popover: {
+          title: 'Ensayos y Parámetros Físico-Químicos',
+          description: '• <strong>Diligencia (*):</strong> ingresa especificaciones y resultados de cada ensayo, añade filas con <strong>+ Agregar Parámetro</strong> y marca manualmente <em>Cumple</em> o <em>No cumple</em> en cada fila.<br>• <strong>BioTrace registra:</strong> guarda todos los ensayos y el cumplimiento manual que marques, sin comparar rangos automáticamente.',
+          side: 'left',
+          align: 'start',
+          popoverClass: 'tour-popover-calidad'
+        }
+      },
+      {
+        element: () => document.querySelector('[data-tour="calidad-form-dictamen"]') as Element,
+        popover: {
+          title: 'Dictamen Final de Liberación & Certificado COA',
+          description: '• <strong>Diligencia (*):</strong> elige el <strong>Dictamen de Calidad</strong>, escribe manualmente el nombre en <strong>Firma / Dirección Técnica</strong> y añade observaciones opcionales.<br>• <strong>BioTrace genera:</strong> asocia la firma ingresada y el dictamen elegido al certificado COA del lote.',
+          side: 'left',
+          align: 'start',
+          popoverClass: 'tour-popover-calidad'
+        }
+      },
+      {
+        element: () => document.querySelector('[data-tour="calidad-form-acciones"]') as Element,
+        popover: {
+          title: 'Cancelar o Guardar Análisis',
+          description: '• <strong>Cancelar:</strong> descarta lo escrito sin pedir confirmación y vuelve al historial de análisis.<br>• <strong>Guardar Análisis &amp; Liberar:</strong> guarda el análisis con el dictamen elegido (aprobado, en cuarentena o rechazado), genera el certificado COA y vuelve al historial.',
+          side: 'top',
+          align: 'end',
+          popoverClass: 'tour-popover-calidad-acciones'
+        }
+      }
+    ];
+
+    this.lanzarTour(allSteps);
+  }
+
+  /**
+   * Recorrido contextual para Trazabilidad 360° Integral.
+   * Ruta: /trazabilidad/estaciones/trazabilidad-360
+   */
+  async iniciarGuiaTrazabilidad360(): Promise<void> {
+    await this.esperarElemento('[data-tour="trazabilidad-buscador"]', 2000);
+
+    const allSteps: DriveStep[] = [
+      {
+        element: () => document.querySelector('[data-tour="trazabilidad-buscador"]') as Element,
+        popover: {
+          title: 'Buscador de Pedido o Lote',
+          description: '• <strong>Ingresa:</strong> el número de pedido, el lote asignado o el nombre del producto y pulsa Enter o <strong>Rastrear 360°</strong>; cuando hay texto aparece la equis interna para limpiar la búsqueda.<br>• <strong>BioTrace rastrea:</strong> localiza el pedido coincidente y reconstruye su cadena completa sin buscar por cliente ni proveedor.',
+          side: 'bottom',
+          align: 'start',
+          popoverClass: 'tour-popover-trazabilidad'
+        }
+      },
+      {
+        element: () => document.querySelector('[data-tour="trazabilidad-rapido"]') as Element,
+        popover: {
+          title: 'Rastreo Rápido',
+          description: '• <strong>Selecciona:</strong> pulsa cualquiera de los accesos disponibles cuando haya órdenes registradas para consultar ese pedido con un solo clic.<br>• <strong>BioTrace muestra:</strong> hasta los cinco pedidos cargados en el sistema; si aún no hay pedidos, esta barra permanece sin botones.',
+          side: 'bottom',
+          align: 'start',
+          popoverClass: 'tour-popover-trazabilidad'
+        }
+      },
+      {
+        element: () => document.querySelector('[data-tour="trazabilidad-resultados"]') as Element,
+        popover: {
+          title: 'Línea de Tiempo de 5 Estaciones',
+          description: '• <strong>Consulta aquí:</strong> la cadena descendente desde <strong>Orden de Pedido &amp; Salida Comercial</strong> → <strong>Dosificación y Consumo en Reactor</strong> → <strong>Manufactura &amp; Control de Mezcla</strong> → <strong>Ensayos Físico-Químicos &amp; Certificado COA</strong> → <strong>Recepción en Bodega &amp; Homologación de Proveedores</strong>.<br>• <strong>BioTrace cruza:</strong> vincula automáticamente pedido, consumo, fabricación, análisis de calidad y materias primas recibidas.',
+          side: 'left',
+          align: 'start',
+          popoverClass: 'tour-popover-trazabilidad-lateral'
+        }
+      },
+      {
+        element: () => document.querySelector('[data-tour="trazabilidad-btn-imprimir"]') as Element,
+        popover: {
+          title: 'Imprimir Ficha de Trazabilidad',
+          description: '• <strong>Imprime o guarda en PDF:</strong> al consultar una cadena activa podrás usar <strong>Imprimir Ficha de Trazabilidad</strong> para sacar el reporte de custodia.<br>• <strong>BioTrace prepara:</strong> habilita este botón solo cuando hay resultados y formatea la impresión para mostrar únicamente la ficha.',
+          side: 'bottom',
+          align: 'end',
+          popoverClass: 'tour-popover-trazabilidad'
         }
       }
     ];

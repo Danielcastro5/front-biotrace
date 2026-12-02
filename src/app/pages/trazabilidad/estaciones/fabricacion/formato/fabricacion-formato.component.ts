@@ -76,7 +76,7 @@ interface PreguntaDespeje {
         
         <!-- SECCIÓN 1: DESPEJE DE LÍNEA (7 PREGUNTAS BPM) -->
         <div class="card form-card">
-          <div class="card-header">
+          <div class="card-header" data-tour="fabricacion-form-despeje">
             <div class="card-header-icon icon--emerald">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
@@ -116,7 +116,7 @@ interface PreguntaDespeje {
 
         <!-- SECCIÓN 2: DATOS DEL LOTE Y ORDEN -->
         <div class="card form-card">
-          <div class="card-header">
+          <div class="card-header" data-tour="fabricacion-form-lote">
             <div class="card-header-icon icon--cyan">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
@@ -181,7 +181,7 @@ interface PreguntaDespeje {
 
         <!-- SECCIÓN 3: FASES Y PASOS DE FABRICACIÓN -->
         <div class="card form-card">
-          <div class="card-header">
+          <div class="card-header" data-tour="fabricacion-form-fases">
             <div class="card-header-icon icon--purple">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <circle cx="12" cy="12" r="10"></circle>
@@ -258,7 +258,7 @@ interface PreguntaDespeje {
 
         <!-- SECCIÓN 4: RESPONSABLES Y FIRMA -->
         <div class="card form-card">
-          <div class="card-header">
+          <div class="card-header" data-tour="fabricacion-form-aprobacion">
             <div class="card-header-icon icon--amber">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
@@ -297,17 +297,19 @@ interface PreguntaDespeje {
 
         <!-- ACCIONES FINALES -->
         <div class="form-submit-bar">
-          <a routerLink="/trazabilidad/estaciones/fabricacion/registros" class="btn btn-secondary">
-            Cancelar
-          </a>
-          <button type="submit" class="btn btn-primary" [disabled]="isSaving()">
-            <svg *ngIf="!isSaving()" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
-              <polyline points="17 21 17 13 7 13 7 21"></polyline>
-              <polyline points="7 3 7 8 15 8"></polyline>
-            </svg>
-            <span>{{ isSaving() ? 'Guardando en el sistema...' : 'Guardar Registro de Fabricación' }}</span>
-          </button>
+          <div class="form-submit-actions" data-tour="fabricacion-form-acciones">
+            <a routerLink="/trazabilidad/estaciones/fabricacion/registros" class="btn btn-secondary">
+              Cancelar
+            </a>
+            <button type="submit" class="btn btn-primary" [disabled]="isSaving()">
+              <svg *ngIf="!isSaving()" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+                <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                <polyline points="7 3 7 8 15 8"></polyline>
+              </svg>
+              <span>{{ isSaving() ? 'Guardando en el sistema...' : 'Guardar Registro de Fabricación' }}</span>
+            </button>
+          </div>
         </div>
       </form>
     </div>
@@ -521,6 +523,12 @@ interface PreguntaDespeje {
       justify-content: flex-end;
       gap: 1rem;
       padding-top: 0.5rem;
+    }
+    .form-submit-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 1rem;
     }
     .alert-box {
       display: flex;

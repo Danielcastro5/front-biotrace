@@ -29,7 +29,7 @@ import { TraceabilityDataService, CalidadRecord } from '../../../../../core/serv
           </div>
         </div>
 
-        <a routerLink="/trazabilidad/estaciones/control-calidad/formato" class="btn btn-primary" style="background: #16a34a;">
+        <a routerLink="/trazabilidad/estaciones/control-calidad/formato" class="btn btn-primary" style="background: #16a34a;" data-tour="calidad-btn-nuevo">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <line x1="12" y1="5" x2="12" y2="19"></line>
             <line x1="5" y1="12" x2="19" y2="12"></line>
@@ -39,7 +39,7 @@ import { TraceabilityDataService, CalidadRecord } from '../../../../../core/serv
       </header>
 
       <!-- BARRA DE FILTROS -->
-      <div class="filter-card">
+      <div class="filter-card" data-tour="calidad-filtros">
         <div class="filter-grid">
           <div class="search-input-wrap">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -80,7 +80,7 @@ import { TraceabilityDataService, CalidadRecord } from '../../../../../core/serv
       <div class="table-card">
         <div class="table-responsive">
           <table class="data-table">
-            <thead>
+            <thead data-tour="calidad-tabla-header">
               <tr>
                 <th>Lote</th>
                 <th>Certificado COA</th>
@@ -90,7 +90,7 @@ import { TraceabilityDataService, CalidadRecord } from '../../../../../core/serv
                 <th>Ensayos</th>
                 <th>Analista QC</th>
                 <th>Dictamen Oficial</th>
-                <th style="text-align: right;">Acciones</th>
+                <th style="text-align: right;" data-tour="calidad-tabla-acciones">Acciones</th>
               </tr>
             </thead>
             <tbody>
