@@ -40,6 +40,7 @@ interface TraceChain {
         <button
           type="button"
           class="btn btn-secondary"
+          data-tour="trazabilidad-btn-imprimir"
           (click)="imprimirReporte()"
           [disabled]="!activeChain()"
           [style.opacity]="!activeChain() ? '0.5' : '1'"
@@ -61,7 +62,7 @@ interface TraceChain {
             Ingresa el Número de Pedido o Número de Lote de Producto Terminado:
           </label>
 
-          <div style="display: flex; gap: 0.75rem;">
+          <div style="display: flex; gap: 0.75rem;" data-tour="trazabilidad-buscador">
             <div class="search-input-wrap" style="max-width: 100%;">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <circle cx="11" cy="11" r="8"></circle>
@@ -93,7 +94,7 @@ interface TraceChain {
           </div>
 
           <!-- CHIPS DE ACCESO RÁPIDO GENERADOS DESDE LA BASE DE DATOS -->
-          <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.25rem;">
+          <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.25rem;" data-tour="trazabilidad-rapido">
             <span style="font-size: 0.72rem; font-weight: 700; color: #64748b;">Rastreo Rápido:</span>
             <button
               *ngFor="let p of data.pedidos().slice(0, 5)"
@@ -111,7 +112,7 @@ interface TraceChain {
       <div *ngIf="activeChain() as chain" class="trace-chain-container" id="impresion-trazabilidad">
         
         <!-- BANNER DE RESUMEN DEL LOTE -->
-        <div class="trace-summary-banner">
+        <div class="trace-summary-banner" data-tour="trazabilidad-resultados">
           <div class="trace-banner-left">
             <span class="trace-banner-tag">TRAZABILIDAD INTEGRAL VERIFICADA</span>
             <h2 class="trace-banner-title">{{ chain.pedido.productoNombre }}</h2>
@@ -404,7 +405,7 @@ interface TraceChain {
       </div>
 
       <!-- ESTADO INICIAL LIMPIO -->
-      <div *ngIf="!activeChain() && !hasSearched()" class="table-card" style="padding: 3.5rem 2rem; text-align: center;">
+      <div *ngIf="!activeChain() && !hasSearched()" class="table-card" data-tour="trazabilidad-resultados" style="padding: 3.5rem 2rem; text-align: center;">
         <div style="width: 52px; height: 52px; margin: 0 auto 1rem; border-radius: 50%; background: #faf5ff; border: 1px solid #e9d5ff; display: flex; align-items: center; justify-content: center; color: #7e22ce;">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <circle cx="11" cy="11" r="8"></circle>
@@ -420,7 +421,7 @@ interface TraceChain {
       </div>
 
       <!-- ESTADO NO ENCONTRADO TRAS BÚSQUEDA -->
-      <div *ngIf="!activeChain() && hasSearched()" class="table-card" style="padding: 3rem; text-align: center;">
+      <div *ngIf="!activeChain() && hasSearched()" class="table-card" data-tour="trazabilidad-resultados" style="padding: 3rem; text-align: center;">
         <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="1.5" style="margin-bottom: 0.75rem;">
           <circle cx="11" cy="11" r="8"></circle>
           <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
