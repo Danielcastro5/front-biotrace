@@ -1,7 +1,8 @@
-import { Component, inject, signal, OnInit } from '@angular/core';
+import { Component, inject, signal, OnInit, HostListener } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
+import { AuthService } from '../../../../core/services/auth.service';
 import { TraceabilityDataService, PedidoRecord, ConsumoMpRecord, FabricacionRecord, CalidadRecord, IngresoMpRecord } from '../../../../core/services/traceability-data.service';
 
 interface TraceChain {
@@ -19,7 +20,7 @@ interface TraceChain {
   template: `
     <div class="page-container">
       <!-- HEADER -->
-      <header class="station-header">
+      <header class="station-header no-print">
         <div class="station-header-main">
           <div class="station-badge-icon" style="background: #faf5ff; color: #7e22ce; border-color: #d8b4fe;">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -56,7 +57,7 @@ interface TraceChain {
       </header>
 
       <!-- BUSCADOR PRINCIPAL & CHIPS DE ACCESO RÁPIDO -->
-      <div class="filter-card" style="padding: 1.5rem;">
+      <div class="filter-card no-print" style="padding: 1.5rem;">
         <div style="display: flex; flex-direction: column; gap: 0.85rem;">
           <label style="font-size: 0.8rem; font-weight: 700; color: #334155;">
             Ingresa el Número de Pedido o Número de Lote de Producto Terminado:
@@ -110,6 +111,41 @@ interface TraceChain {
 
       <!-- RESULTADO DE LA CADENA DE TRAZABILIDAD (5 PUNTOS) -->
       <div *ngIf="activeChain() as chain" class="trace-chain-container" id="impresion-trazabilidad">
+
+        <!-- CABECERA DOCUMENTAL OFICIAL (SOLO IMPRESIÓN / PDF) -->
+        <header class="print-doc-header">
+          <div class="print-doc-top">
+            <div class="print-doc-brand">
+              <div class="print-doc-logo">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <rect x="3" y="3" width="7" height="7" rx="1.5" stroke="#0891b2" />
+                  <rect x="14" y="3" width="7" height="7" rx="1.5" stroke="#0f172a" />
+                  <rect x="14" y="14" width="7" height="7" rx="1.5" stroke="#0891b2" />
+                  <path d="M10 6.5h4M17.5 10v4M6.5 10v7.5a1 1 0 0 0 1 1H14" stroke="#0891b2" stroke-linecap="round" />
+                </svg>
+              </div>
+              <div>
+                <div class="print-doc-brand-name">BioTrace • Trazabilidad Dermo-Farmacéutica</div>
+                <div class="print-doc-brand-sub">INFORME OFICIAL DE CADENA DE CUSTODIA 360° (GMP / BPM)</div>
+              </div>
+            </div>
+            <div class="print-doc-meta-box">
+              <div><strong>CÓDIGO:</strong> FOR-TR-360</div>
+              <div><strong>VERSIÓN:</strong> 02 • AUDITORÍA</div>
+              <div><strong>EMISIÓN:</strong> {{ printedAt() }}</div>
+            </div>
+          </div>
+          <div class="print-doc-title-bar">
+            <span>FICHA INTEGRAL DE TRAZABILIDAD BIDIRECCIONAL (5 ESTACIONES)</span>
+            <span class="print-doc-pill">LOTE: {{ chain.pedido.loteAsignado }}</span>
+          </div>
+          <div class="print-doc-ref-strip">
+            <span><strong>N° Pedido:</strong> {{ chain.pedido.numeroPedido }}</span>
+            <span><strong>Producto:</strong> {{ chain.pedido.productoNombre }}</span>
+            <span><strong>Cliente:</strong> {{ chain.pedido.clienteNombre }}</span>
+            <span><strong>Consultado por:</strong> {{ currentUserName() }}</span>
+          </div>
+        </header>
         
         <!-- BANNER DE RESUMEN DEL LOTE -->
         <div class="trace-summary-banner" data-tour="trazabilidad-resultados">
@@ -193,7 +229,7 @@ interface TraceChain {
                 </span>
               </div>
 
-              <div class="meta-summary-grid" *ngIf="chain.consumo as con">
+              <div class="meta-summary-grid meta-summary-grid--2" *ngIf="chain.consumo as con">
                 <div class="meta-summary-box">
                   <span class="meta-label">REGISTRO DE CONSUMO</span>
                   <span class="meta-value">{{ con.codigoConsumo }}</span>
@@ -228,6 +264,10 @@ interface TraceChain {
                     </tr>
                   </tbody>
                 </table>
+              </div>
+
+              <div *ngIf="!chain.consumo" class="empty-step-note">
+                Sin registro de dosificación o consumo en reactor asociado a este lote todavía.
               </div>
             </div>
           </div>
@@ -296,6 +336,10 @@ interface TraceChain {
                   </tbody>
                 </table>
               </div>
+
+              <div *ngIf="!chain.fabricacion" class="empty-step-note">
+                Sin registro de manufactura en planta asociado a este lote todavía.
+              </div>
             </div>
           </div>
 
@@ -315,7 +359,7 @@ interface TraceChain {
                 </span>
               </div>
 
-              <div class="meta-summary-grid" *ngIf="chain.calidad as qc">
+              <div class="meta-summary-grid meta-summary-grid--2" *ngIf="chain.calidad as qc">
                 <div class="meta-summary-box">
                   <span class="meta-label">CERTIFICADO COA</span>
                   <span class="meta-value" style="color: #166534;">{{ qc.numeroCoa }}</span>
@@ -351,6 +395,10 @@ interface TraceChain {
                   </tbody>
                 </table>
               </div>
+
+              <div *ngIf="!chain.calidad" class="empty-step-note">
+                Pendiente de análisis de Control de Calidad (QC) y liberación de certificado COA.
+              </div>
             </div>
           </div>
 
@@ -371,7 +419,7 @@ interface TraceChain {
               </div>
 
               <div class="modal-section" style="margin-top: 0.5rem;">
-                <table class="modal-subtable">
+                <table class="modal-subtable" *ngIf="chain.ingresosMp.length > 0">
                   <thead>
                     <tr>
                       <th>Lote Interno</th>
@@ -397,15 +445,43 @@ interface TraceChain {
                     </tr>
                   </tbody>
                 </table>
+                <div *ngIf="chain.ingresosMp.length === 0" class="empty-step-note">
+                  No se encontraron recepciones de materias primas vinculadas a este lote.
+                </div>
               </div>
             </div>
           </div>
 
         </div>
+
+        <!-- PIE DE FIRMAS Y CONTROL DOCUMENTAL (SOLO IMPRESIÓN / PDF) -->
+        <footer class="print-doc-footer">
+          <div class="print-signatures-grid">
+            <div class="print-signature-box">
+              <div class="print-signature-line"></div>
+              <div class="print-signature-role">Consultado / Emitido por</div>
+              <div class="print-signature-name">{{ currentUserName() }}</div>
+            </div>
+            <div class="print-signature-box">
+              <div class="print-signature-line"></div>
+              <div class="print-signature-role">Control de Calidad (QC)</div>
+              <div class="print-signature-name">{{ chain.calidad?.analista || 'Pendiente de firma QC' }}</div>
+            </div>
+            <div class="print-signature-box">
+              <div class="print-signature-line"></div>
+              <div class="print-signature-role">Dirección Técnica (QA)</div>
+              <div class="print-signature-name">{{ chain.calidad?.firmadoPor || 'Pendiente de firma QA' }}</div>
+            </div>
+          </div>
+          <div class="print-legal-note">
+            <span>BioTrace • Ficha Oficial de Trazabilidad 360° • Pedido {{ chain.pedido.numeroPedido }} • Lote {{ chain.pedido.loteAsignado }}</span>
+            <span>Registro auditable bajo normativa BPM / GMP • {{ printedAt() }}</span>
+          </div>
+        </footer>
       </div>
 
       <!-- ESTADO INICIAL LIMPIO -->
-      <div *ngIf="!activeChain() && !hasSearched()" class="table-card" data-tour="trazabilidad-resultados" style="padding: 3.5rem 2rem; text-align: center;">
+      <div *ngIf="!activeChain() && !hasSearched()" class="table-card no-print" data-tour="trazabilidad-resultados" style="padding: 3.5rem 2rem; text-align: center;">
         <div style="width: 52px; height: 52px; margin: 0 auto 1rem; border-radius: 50%; background: #faf5ff; border: 1px solid #e9d5ff; display: flex; align-items: center; justify-content: center; color: #7e22ce;">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <circle cx="11" cy="11" r="8"></circle>
@@ -421,7 +497,7 @@ interface TraceChain {
       </div>
 
       <!-- ESTADO NO ENCONTRADO TRAS BÚSQUEDA -->
-      <div *ngIf="!activeChain() && hasSearched()" class="table-card" data-tour="trazabilidad-resultados" style="padding: 3rem; text-align: center;">
+      <div *ngIf="!activeChain() && hasSearched()" class="table-card no-print" data-tour="trazabilidad-resultados" style="padding: 3rem; text-align: center;">
         <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="1.5" style="margin-bottom: 0.75rem;">
           <circle cx="11" cy="11" r="8"></circle>
           <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
@@ -566,19 +642,294 @@ interface TraceChain {
       color: #0f172a;
       margin: 2px 0 0 0;
     }
+    .empty-step-note {
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      color: #64748b;
+      font-size: 0.82rem;
+      font-style: italic;
+    }
+
+    /* Elementos exclusivos para impresión oficial GMP (ocultos en pantalla) */
+    .print-doc-header,
+    .print-doc-footer {
+      display: none;
+    }
 
     @media print {
-      body * {
-        visibility: hidden;
+      .station-header,
+      .filter-card,
+      .no-print {
+        display: none !important;
       }
-      #impresion-trazabilidad, #impresion-trazabilidad * {
-        visibility: visible;
+
+      .print-doc-header {
+        display: block;
+        border: 1.5px solid #0f172a;
+        border-radius: 6pt;
+        overflow: hidden;
+        margin-bottom: 8pt;
+        background: #ffffff;
+        break-inside: avoid;
+        page-break-inside: avoid;
       }
-      #impresion-trazabilidad {
-        position: absolute;
-        left: 0;
-        top: 0;
+      .print-doc-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 7pt 10pt;
+        border-bottom: 1px solid #cbd5e1;
+        background: #f8fafc;
+      }
+      .print-doc-brand {
+        display: flex;
+        align-items: center;
+        gap: 8pt;
+      }
+      .print-doc-logo {
+        width: 28pt;
+        height: 28pt;
+        border-radius: 5pt;
+        border: 1px solid #cbd5e1;
+        background: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .print-doc-brand-name {
+        font-size: 11.5pt;
+        font-weight: 800;
+        color: #0f172a;
+        line-height: 1.15;
+      }
+      .print-doc-brand-sub {
+        font-size: 6.5pt;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        color: #0891b2;
+      }
+      .print-doc-meta-box {
+        text-align: right;
+        font-size: 7.2pt;
+        line-height: 1.35;
+        color: #334155;
+        border-left: 1px solid #cbd5e1;
+        padding-left: 10pt;
+      }
+      .print-doc-title-bar {
+        background: #0f172a;
+        color: #ffffff;
+        padding: 4.5pt 10pt;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 8pt;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+      }
+      .print-doc-pill {
+        background: #0891b2;
+        color: #ffffff;
+        padding: 1.5pt 6pt;
+        border-radius: 3pt;
+        font-family: monospace;
+        font-size: 7.5pt;
+      }
+      .print-doc-ref-strip {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2.5pt 12pt;
+        padding: 5.5pt 10pt;
+        font-size: 7.8pt;
+        color: #1e293b;
+        background: #ffffff;
+      }
+
+      #impresion-trazabilidad,
+      .trace-chain-container {
+        position: static !important;
+        width: 100% !important;
+        gap: 8pt;
+      }
+      .trace-summary-banner {
+        background: #f8fafc !important;
+        color: #0f172a !important;
+        border: 1px solid #cbd5e1;
+        border-left: 4pt solid #0891b2;
+        border-radius: 6pt;
+        padding: 8pt 11pt;
+        box-shadow: none;
+        gap: 8pt;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .trace-banner-tag {
+        color: #0891b2 !important;
+        font-size: 6.5pt;
+      }
+      .trace-banner-title {
+        color: #0f172a !important;
+        font-size: 11.5pt;
+      }
+      .trace-banner-sub {
+        color: #475569 !important;
+        font-size: 7.8pt;
+      }
+      .trace-banner-sub strong {
+        color: #0f172a !important;
+      }
+      .timeline-stepper {
+        gap: 8pt;
+      }
+      .timeline-node {
+        gap: 8pt;
+        align-items: flex-start;
+      }
+      .timeline-node::before {
+        left: 10.5pt;
+        top: 24pt;
+        bottom: -10pt;
+        width: 1.5pt;
+        background: #cbd5e1;
+      }
+      .timeline-marker {
+        width: 22pt;
+        height: 22pt;
+        font-size: 8.5pt;
+        box-shadow: none;
+      }
+      .timeline-content {
+        padding: 7.5pt 10pt;
+        border-radius: 6pt;
+        border: 1px solid #cbd5e1;
+        box-shadow: none;
+      }
+      .timeline-card-header {
+        margin-bottom: 5.5pt;
+        padding-bottom: 4pt;
+        break-inside: avoid;
+        page-break-inside: avoid;
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+      .node-tag {
+        font-size: 6.3pt;
+      }
+      .node-title {
+        font-size: 9.8pt;
+      }
+      .meta-summary-grid {
+        display: grid !important;
+        grid-template-columns: repeat(4, 1fr) !important;
+        gap: 5pt !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .meta-summary-grid--2 {
+        grid-template-columns: repeat(2, 1fr) !important;
+      }
+      .meta-summary-box {
+        padding: 4pt 6pt;
+        border-radius: 4pt;
+        border: 1px solid #cbd5e1;
+        background: #f8fafc !important;
+      }
+      .meta-label {
+        font-size: 6pt;
+      }
+      .meta-value {
+        font-size: 8pt;
+      }
+      .meta-sub {
+        font-size: 6.5pt;
+      }
+      .modal-section {
+        margin-top: 5.5pt !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .modal-section-title {
+        font-size: 8pt;
+        margin-bottom: 3pt;
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+      .modal-subtable {
         width: 100%;
+        font-size: 7.5pt;
+        border: 1px solid #cbd5e1;
+        border-radius: 4pt;
+        overflow: visible !important;
+      }
+      .modal-subtable thead {
+        display: table-header-group;
+      }
+      .modal-subtable th {
+        padding: 3.5pt 5pt;
+        font-size: 6.8pt;
+        background: #f1f5f9 !important;
+        color: #0f172a !important;
+        border-bottom: 1px solid #94a3b8;
+      }
+      .modal-subtable td {
+        padding: 3.5pt 5pt;
+        font-size: 7.4pt;
+        border-bottom: 1px solid #e2e8f0;
+      }
+      .modal-subtable tr {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .status-badge,
+      .code-tag {
+        font-size: 6.8pt !important;
+        padding: 1.5pt 5pt !important;
+      }
+
+      .print-doc-footer {
+        display: block;
+        margin-top: 10pt;
+        padding-top: 8pt;
+        border-top: 1.5px solid #0f172a;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .print-signatures-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16pt;
+        margin-top: 18pt;
+        margin-bottom: 8pt;
+      }
+      .print-signature-box {
+        text-align: center;
+      }
+      .print-signature-line {
+        border-top: 1px solid #334155;
+        margin-bottom: 3.5pt;
+      }
+      .print-signature-role {
+        font-size: 6.8pt;
+        font-weight: 800;
+        text-transform: uppercase;
+        color: #475569;
+      }
+      .print-signature-name {
+        font-size: 7.4pt;
+        font-weight: 600;
+        color: #0f172a;
+        margin-top: 1pt;
+      }
+      .print-legal-note {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 6.6pt;
+        color: #64748b;
+        border-top: 1px dashed #cbd5e1;
+        padding-top: 4.5pt;
       }
     }
   `]
@@ -586,10 +937,12 @@ interface TraceChain {
 export class Trazabilidad360Component implements OnInit {
   data = inject(TraceabilityDataService);
   private route = inject(ActivatedRoute);
+  private auth = inject(AuthService, { optional: true });
 
   searchCode = '';
   hasSearched = signal<boolean>(false);
   activeChain = signal<TraceChain | null>(null);
+  printedAt = signal<string>(this.formatPrintDate(new Date()));
 
   ngOnInit() {
     this.route.queryParams.subscribe(params => {
@@ -624,6 +977,7 @@ export class Trazabilidad360Component implements OnInit {
     }
 
     this.hasSearched.set(true);
+    this.printedAt.set(this.formatPrintDate(new Date()));
 
     // Buscar el pedido por número o por lote asignado
     const ped = this.data.pedidos().find(p =>
@@ -680,9 +1034,44 @@ export class Trazabilidad360Component implements OnInit {
     });
   }
 
+  @HostListener('window:beforeprint')
+  onBeforePrint() {
+    this.printedAt.set(this.formatPrintDate(new Date()));
+  }
+
+  currentUserName(): string {
+    return this.auth?.currentUser()?.name || 'Personal Autorizado BioTrace';
+  }
+
   imprimirReporte() {
-    if (!this.activeChain()) return;
+    const chain = this.activeChain();
+    if (!chain || typeof window === 'undefined') return;
+
+    this.printedAt.set(this.formatPrintDate(new Date()));
+
+    const hasDoc = typeof document !== 'undefined';
+    const prevTitle = hasDoc ? document.title : '';
+    if (hasDoc) {
+      document.title = `Trazabilidad-360-${chain.pedido.numeroPedido}-${chain.pedido.loteAsignado}`;
+    }
+
     window.print();
+
+    if (hasDoc) {
+      setTimeout(() => {
+        document.title = prevTitle;
+      }, 250);
+    }
+  }
+
+  private formatPrintDate(date: Date): string {
+    return date.toLocaleString('es-CO', {
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit'
+    });
   }
 }
 
